@@ -10,7 +10,7 @@ from pathlib import Path
 DEFAULT_INDEX = Path(__file__).resolve().parents[1] / "documents" / "index.json"
 
 # 同一組關鍵字可有不同的常見說法。左側是 canonical term。
-# 這是規則式最小範例，不是語意搜尋，也不保證辨識所有改寫。
+# 這是規則式最小範例，非語意搜尋
 ALIASES = {
     "病假": ["病假", "因病", "生病"],
     "請假": ["請假", "請一天假", "請幾天假"],
@@ -48,7 +48,7 @@ def extract_query_terms(query: str) -> list[str]:
     for canonical, variants in ALIASES.items():
         if any(v in query for v in variants):
             hits.append(canonical)
-    # 更具體的詞存在時，略過容易造成噪音的一般詞。
+    # 當更具體的詞存在時，略過容易造成噪音的一般詞。
     if any(t in hits for t in ("病假", "心理假", "生理假", "公假", "事假", "喪假")):
         hits = [x for x in hits if x != "請假"]
     return hits
