@@ -1,0 +1,231 @@
+{
+  "label": "smoke",
+  "model": "qwen3:4b",
+  "retrieval_only": false,
+  "completed": 2,
+  "planned": 2,
+  "summary": {
+    "retrieval_hit": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "action_match": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "citation_hit": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "mean_latency_seconds": 12.8411,
+    "mean_llm_calls": 1.0
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "standard",
+      "question": "病假應於何時提出申請？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條"
+        }
+      ],
+      "expected_answer": "當日向授課教師請假，或於三日內提出申請。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "病假應於當日向授課教師請假，或於三日內提出申請。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 15.4085,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "病假應於何時提出申請？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "病假應於何時提出申請？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "病假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 2 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q02",
+      "category": "standard",
+      "question": "心理假一學期最多幾天？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條"
+        }
+      ],
+      "expected_answer": "一學期五日為上限。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "心理假一學期最多五天",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 10.2738,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "心理假一學期最多幾天？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "心理假一學期最多幾天？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "心理假",
+            "學期"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十七條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    }
+  ]
+}

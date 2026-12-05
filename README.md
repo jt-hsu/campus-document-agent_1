@@ -1,21 +1,18 @@
-# 文件智慧問答 AI Agent
+# 文件智慧問答 AI Agent（HW3）
 
-本專案使用 Python、Document Search Tool、State-based Decision 與 Ollama / Qwen3-4B，建立國立臺北大學校園規章問答系統。
+本專案以國立臺北大學校園規章為知識庫，使用 Python、Document Search Tool、State-based Decision 與本地 Ollama / Qwen3-4B 建立文件問答 Agent。HW3 延續 HW2，加入查詢理解、結構化輸出、模糊語意澄清與證據充分性分類，並保留 Baseline 模式進行比較。
 
-Agent 先搜尋預先整理的規章條文，篩選符合相關性門檻的候選段落，再由 LLM 判斷證據是否足夠並整理回答；若找不到相關內容，則回覆無法確認。Agent 與搜尋工具透過 Podman 容器執行，Ollama LLM Server 位於容器外。
+本系統為課堂作業，收錄文件不保證為現行最新版；回答不取代校方正式公告或行政單位解釋。
 
-> 本專案為課堂作業示範系統。收錄文件不保證為校方現行最新版，回答僅供查詢參考，不取代校方正式公告或行政單位解釋。
+## 1. 系統需求及模型
 
-## 1. 系統需求
+- Podman（Windows 需可運行的 Podman Machine；實測 Podman 6.1.4 / WSL2）。
+- Ollama 本地模型伺服器（位於容器外，須支援 JSON Schema structured outputs）。
+- `qwen3:4b`：4B 參數、GGUF、Q4_K_M，實測模型大小約 2.50 GB。
+- Python 3.11：容器已包含；本機開發時才需另外安裝。程式只使用 Python 標準函式庫，不需額外 pip 套件。
+- 模型來源：[Qwen3-4B 模型卡](https://huggingface.co/Qwen/Qwen3-4B)（Apache-2.0）；[Ollama 模型庫](https://ollama.com/library/qwen3)。模型權重需自行下載，不包含於 Git Repository 或 Agent Image。系統不使用商業雲端 LLM API。
 
-- Podman：負責建置與執行 Agent 容器。Windows 需有可運作的 Podman Machine（WSL2 或其他支援的 Provider）。
-- Ollama：提供容器可以連線的 LLM API Server。
-- 模型：`qwen3:4b`，可透過 `OLLAMA_MODEL` 環境變數調整。
-- Python 3.11：容器映像內已包含；只有在不使用 Podman、直接於本機開發時才需另行安裝。
-
-目前執行階段的 Python 程式只使用標準函式庫，沒有額外的 pip 套件依賴；因此 `requirements.txt` 只有說明註解。Ollama 與模型權重不包含在 GitHub Repository 或 Podman Image 中。
-
-## 2. 專案結構與資料來源
+## 2. 專案結構及資料來源
 
 ```text
 .
@@ -29,26 +26,49 @@ Agent 先搜尋預先整理的規章條文，篩選符合相關性門檻的候�
 │   ├── main.py
 │   ├── agent.py
 │   ├── search_tool.py
-│   └── llm_client.py
+│   ├── llm_client.py
+│   └── query_understanding.py
 ├── tests/
 │   ├── test_agent.py
-│   └── test_search.py
-└── reports/
+│   ├── test_search.py
+│   └── test_query_understanding.py
+└── evaluation/
+    ├── test_dataset.json
+    ├── run_evaluation.py
+    └── results/
 ```
 
-| 收錄文件                    | PDF 記載版本              | 索引區塊數         |
-|----------------------------|--------------------------|------------------:|
-| 國立臺北大學學生請假規定     | 113 年 4 月 16 日校長核定  | 13                |
-| 國立臺北大學學生獎懲辦法     | 111 年 11 月 16 日修正通過 | 22（含第七條之一） |
-| 國立臺北大學學生銷過實施要點 | 101 年 4 月 12 日發布      | 5                 |
+| 收錄文件 | PDF 記載版本 | 索引區塊數 |
+|---|---|---:|
+| 國立臺北大學學生請假規定 | 113/04/16 校長核定 | 13 |
+| 國立臺北大學學生獎懲辦法 | 111/11/16 修正通過 | 22 |
+| 國立臺北大學學生銷過實施要點 | 101/04/12 發布 | 5 |
 
-`documents/index.json` 收錄以上 3 份公開文件、40 個以條文為單位的索引區塊；執行 Agent 時不必重新解析 PDF。
+共 40 個條文區塊，執行時直接讀取 `documents/index.json`，不需重新解析 PDF。101 年版銷過要點第一條所引用的獎懲辦法條號與收錄的 111 年版不同，保留原文而不推定最新有效條文。
 
-文件版本限制： 101 年版《學生銷過實施要點》第一條引用《學生獎懲辦法》第十四條；收錄的 111 年版《學生獎懲辦法》則在第十七條規範銷過。此處保留原文，不自動修正或推定最新有效條文。
+## 3. Agent 架構
 
-## 3. 準備 Ollama（執行完整問答的前置條件）
+```mermaid
+flowchart TD
+    A[使用者問題] --> B[LLM 查詢理解]
+    B -->|clarify| C[提出澄清問題]
+    B -->|refuse| D[拒答]
+    B -->|search| E[文件檢索工具]
+    E -->|無候選條文| D
+    E -->|有候選條文| F[LLM 證據充分性判定及回答]
+    F -->|partial 或 none| D
+    F -->|complete| G[驗證證據編號]
+    G -->|有效| H[回答與來源引用]
+    G -->|無效| D
+```
 
-先至 [Ollama 官方網站](https://ollama.com/download) 安裝 Ollama，並在 Windows PowerShell 執行：
+Baseline：原始規則式關鍵字抽取 → 檢索 → LLM 判定證據並回答。Enhanced：LLM 分析意圖、改寫查詢、選擇受限詞彙，再依 `search` / `clarify` / `refuse` 分支執行；回答階段使用原始問題及候選條文。JSON Schema 限制輸出結構，Python 再驗證欄位及來源。查詢理解與回答均使用同一個本地模型。
+
+檢索使用關鍵字覆蓋率（命中詞數 / 查詢詞總數），門檻 0.5，Top-3；不是 Embedding 或向量語意檢索。Enhanced 額外分類 `complete`、`partial`、`none`，後兩者拒答。有效的來源編號及模型自評 `complete` 不代表答案已經通過語意驗證。
+
+## 4. 準備 Ollama
+
+安裝 [Ollama](https://ollama.com/download)，在 Windows PowerShell 執行：
 
 ```powershell
 ollama pull qwen3:4b
@@ -56,117 +76,131 @@ ollama list
 curl.exe http://127.0.0.1:11434/api/tags
 ```
 
-如果最後一行回傳包含 `qwen3:4b` 的模型清單 JSON，代表 Windows 本機的 Ollama API 正常運作；這尚不能證明容器也能連線。
+若回傳含 `qwen3:4b` 的 JSON，代表本機 API 正常。容器連線需另外驗證。
 
-> 若已經有其他可安全存取的 Ollama Server，可以不在執行 Podman 的電腦上安裝 Ollama，但必須透過 `OLLAMA_URL` 指定該服務的位址，且 Server 上須有對應模型。
+## 5. 使用 Podman 建置及執行
 
-## 4. 使用 Podman 建置與執行（建議方式）
-
-以下使用 Windows PowerShell。請先進入包含 `Containerfile` 的專案根目錄。
-
-### 4.1 確認 Podman Machine
+以下為 Windows PowerShell 實測環境的操作方式。在專案根目錄執行：
 
 ```powershell
-podman --version
 podman machine list
 podman info
+podman build -t campus-agent-hw3 -f Containerfile .
+podman run --rm campus-agent-hw3 python -m unittest discover -s tests -v
 ```
 
-若 Machine 已建立但停止，執行 `podman machine start`；若尚未建立，先執行 `podman machine init`，再執行 `podman machine start`。
+若 Machine 未建立，先 `podman machine init`；若已建立但停止，執行 `podman machine start`。Linux 原生 Podman 一般不需 Machine。單元測試不需 Ollama，預期 `Ran 35 tests ... OK`，其中 HW2 原有 14 項、HW3 新增 21 項；使用模擬模型的測試不代表真實問答準確率。
 
-### 4.2 Build：建立容器映像
+### 5.1 驗證容器連線
 
 ```powershell
-podman build -t campus-agent-hw2 -f Containerfile .
+podman run --rm campus-agent-hw3 python -c "import urllib.request; print(urllib.request.urlopen('http://host.containers.internal:11434/api/tags', timeout=10).read().decode())"
 ```
 
-### 4.3 Test：執行容器內單元測試（不需要 Ollama）
+若回傳模型清單，即可執行問答。若此主機名稱不可用，需依平台的網路設定指定容器可存取的 Ollama 位址。
+
+### 5.2 真實問答
 
 ```powershell
-podman run --rm campus-agent-hw2 python -m unittest discover -s tests -v
+podman run --rm campus-agent-hw3 python src/main.py "銷過後操行分數會恢復嗎？" --mode enhanced --trace
+podman run --rm -it campus-agent-hw3 python src/main.py --mode enhanced --trace
+podman run --rm campus-agent-hw3 python src/main.py "被記過後可以消除紀錄嗎？" --mode baseline --trace
 ```
 
-預期輸出包含 `Ran 14 tests ... OK`，其中搜尋工具 7 項、Agent Workflow 7 項。
-Agent 單元測試使用模擬 LLM，不能將 14 項通過視為真實模型回答準確率。
+互動模式輸入 `exit` 或 `quit` 結束；`--json` 可輸出完整 JSON。CLI 預設為 enhanced，批次評估預設為 baseline。若 Ollama 位址不同，可使用 `podman run --rm -e OLLAMA_URL=http://可達主機位址:11434 -e OLLAMA_MODEL=qwen3:4b ...`（請替換位址及補齊 Image 和命令）。
 
-### 4.4 檢查容器與 Ollama 的連線
+| 測試問題 | 預期狀態（Enhanced） |
+|---|---|
+| 銷過後操行分數會恢復嗎？ | answered |
+| 被記過後可以消除紀錄嗎？ | answered |
+| 這樣可以請幾天？ | clarification_needed |
+| 學校咖啡廳珍珠奶茶多少錢？ | no_result |
 
-```powershell
-podman run --rm campus-agent-hw2 python -c "import urllib.request; print(urllib.request.urlopen('http://host.containers.internal:11434/api/tags', timeout=8).status)"
-```
+上述四題在 Windows / WSL2 Podman 實測均符合預期狀態，但回答可能缺少條件，模型輸出也可能隨執行而變動。
 
-若顯示 `200`，表示容器可以連到該 Ollama API。Windows 的 `host.containers.internal` 是否可使用，仍取決於 Podman 與主機網路設定。
-
-### 4.5 Run：執行完整 Agent 問答
-
-```powershell
-podman run --rm -e OLLAMA_URL=http://host.containers.internal:11434 -e OLLAMA_MODEL=qwen3:4b campus-agent-hw2 python src/main.py "銷過之後操行分數會恢復嗎？" --trace
-```
-
-如需連續輸入問題，可使用互動模式：
-
-```powershell
-podman run --rm -it -e OLLAMA_URL=http://host.containers.internal:11434 campus-agent-hw2 python src/main.py --trace
-```
-
-輸入 `exit` 或 `quit` 結束。`--trace` 會顯示 Agent 的決策與 Tool Call 紀錄；`--json` 可輸出完整 JSON。
-
-預期的成功結果會有 `[answered]`，並包含答案與對應的規章名稱、條號、頁碼及版本。模型輸出仍可能有語意錯誤，引用編號有效不等於內容已經過人工驗證。
-
-## 5. 檢索判定標準與例外處理
-
-Document Search Tool 使用：
-
-```python
-search_documents(query, top_k=3, threshold=0.5)
-```
-
-- Input：繁體中文查詢問題。
-- 檢索策略：以人工整理的 `ALIASES` 關鍵字與常見同義詞比對各條文。
-- 相關性分數：`匹配的查詢關鍵字數 / 擷取出的查詢關鍵字總數`。
-- 判定門檻：分數 `>= 0.5`，最多回傳分數最高的 3 個候選段落（Top-3）。
-- Output：`status`、`query_keywords`、`results` 等，結果包含文件、條號、原文、頁碼、版本、分數。
-- 回答判定：無候選段落直接回傳 `no_result`；有候選段落才呼叫 LLM 判斷證據是否足夠，並檢查引用的證據編號是否有效。
-
-> 關鍵限制： 分數代表關鍵字的檢索相關性，不直接代表段落足以回答；LLM 的證據充分性判斷也不等於人工驗證。此為作業 1 回饋「補明檢索判定標準」的對應實作。
-
-可測試文件範圍外的問題：
-
-```powershell
-podman run --rm campus-agent-hw2 python src/main.py "學校咖啡廳珍珠奶茶多少錢？" --trace
-```
-
-預期回傳 `[no_result]`，Agent 不會要求 LLM 猜測答案。
-
-## 6. 本機開發（選用）
-
-若不使用 Podman，開發者可在 Windows PowerShell 執行：
+## 6. 本機開發與實驗重現
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python src/main.py "銷過之後操行分數會恢復嗎？" --trace
 python -m unittest discover -s tests -v
+python src/main.py --mode enhanced --trace
 ```
 
-本機執行預設連接 `http://localhost:11434` 的 Ollama。若 PowerShell 阻擋啟動虛擬環境，可在該視窗先執行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`。
+本機預設 Ollama 位址 `http://localhost:11434`；如環境變數另有設定，需確認指向正確服務。
 
-## 7. 常見問題（Troubleshooting）
+30 題測試集包含標準用語 6 題、同義／口語 8 題、模糊語意 6 題、條件及多條文 6 題、知識庫外 4 題。固定收錄文件、模型、Top-3 及 0.5 門檻，比較原始與強化流程。強化流程同時新增 LLM 查詢理解、領域詞彙與證據分類，結果反映整合效果，不是單一元件的消融實驗。
 
-| 狀況 | 說明與處理 |
+```powershell
+python evaluation/run_evaluation.py --label reproduce_before --mode baseline
+python evaluation/run_evaluation.py --label reproduce_after --mode enhanced
+python evaluation/run_evaluation.py --label reproduce_retrieval --mode baseline --retrieval-only
+```
+
+使用新 label 可避免覆蓋原始 `before.json`、`after_v3.json` 及對應 review CSV。純檢索模式僅用於 Baseline 檢索分析。若要在容器快速驗證評估工具：
+
+```powershell
+podman run --rm campus-agent-hw3 python evaluation/run_evaluation.py --label container_smoke --mode enhanced --limit 2
+```
+
+容器內輸出位於 `/app/evaluation/results/`，使用 `--rm` 且未掛載目錄時，結果會隨容器刪除。若需保留，可在 PowerShell 使用以下命令將結果寫回本機（先建立資料夾）：
+
+```powershell
+New-Item -ItemType Directory -Force evaluation/results | Out-Null
+podman run --rm -v "${PWD}/evaluation/results:/app/evaluation/results" campus-agent-hw3 python evaluation/run_evaluation.py --label container_reproduce --mode enhanced --limit 2
+```
+
+掛載指令為保存結果的選用方式，未在本次 Windows 實驗中實測；若平台掛載不相容，可保留容器後用 `podman cp` 匯出。
+
+## 7. 實驗結果（2026/12/05）
+
+| 指標 | HW2 Before | HW3 After V3 |
+|---|---:|---:|
+| 檢索命中率 | 12/20 (60%) | 15/20 (75%) |
+| 處理行為正確率 | 16/30 (53.33%) | 22/30 (73.33%) |
+| 來源引用命中率 | 12/20 (60%) | 15/20 (75%) |
+| 同義問法檢索命中率 | 1/8 (12.5%) | 5/8 (62.5%) |
+| 模糊問題澄清率 | 0/6 | 2/6 (33.33%) |
+| 平均延遲（秒） | 7.6351 | 22.6697 |
+| 平均 LLM 呼叫次數 | 0.6 | 1.8 |
+
+檢索／引用命中率僅統計具有預期來源的 20 題，依測試集的來源匹配規則計算；處理行為正確率僅檢查回傳狀態，並非答案語意準確率。部分題目用於開發除錯，不能視為完全獨立的測試集。
+
+容器驗證：35 項單元測試通過、四題互動測試符合預期狀態、兩題批次評估正常完成（檢索／引用 1/2、行為 2/2、平均延遲 21.8647 秒）。此為部署驗證，不與完整 30 題作準確率比較。尚未在其他實體平台驗證。
+
+## 8. 常見問題與限制
+
+| 狀態 | 說明 |
 |---|---|
-| `llm_connection_error` / `timed out` | 確認 Ollama Server 已啟動、`qwen3:4b` 已下載，並依第 4.4 節測試容器連線。再檢查 `OLLAMA_URL`、Podman 網路及防火牆。 |
-| Ollama 只監聽 `127.0.0.1` | Podman 可能無法連線。必要時可設定 Windows 使用者環境變數 `OLLAMA_HOST=0.0.0.0:11434` 並重新啟動 Ollama，但應限制私人網路／防火牆存取 |
-| `no_result` | 收錄文件沒有符合檢索門檻的候選段落；可能是資料不足，也可能是規則式關鍵字未涵蓋查詢用語。 |
-| `llm_response_error` | 模型輸出不是程式可解析的預期 JSON 格式。 |
-| `invalid_evidence_ids` | LLM 引用了不存在的候選證據編號，因此 Agent 阻擋該回答。 |
+| `clarification_needed` | 意圖不明確，提出澄清問題；本版不保存多輪對話，請重新輸入完整問題。 |
+| `no_result` | 問題超出範圍或沒有符合門檻的條文。 |
+| `insufficient_evidence` | 候選文件不足以確認答案。 |
+| `llm_connection_error` | 確認 Ollama 服務、模型、端點及容器網路。 |
+| `llm_response_error` | 模型輸出格式不符合預期或解析失敗。 |
+| `invalid_evidence_ids` | 引用未對應本次候選來源。 |
+| `invalid_input` / `tool_error` | 輸入無效或搜尋工具錯誤。 |
 
-## 8. 已知限制與後續改進
+### Windows 容器連線逾時
 
-- 本版使用規則式關鍵字檢索，不是 Embedding／向量語意檢索；可能漏掉未收錄的同義詞或間接表達。
-- LLM 可依取得的條文整理回答，但不保證每次都正確濃縮、解釋或引用；來源編號檢查也不等於語意正確性檢查。
+先檢查 Ollama 監聽位址：
 
-- HW3：依課程要求建立至少 10 個測試案例，比較 Agent 改進前後的結果與測試指標。
--HW4（視資源與進度）：評估進一步的語意檢索及更自然、精簡的條文解釋。
+```powershell
+Get-NetTCPConnection -LocalPort 11434 -State Listen
+```
 
-Agent 架構、測試證據與 Failure Cases 詳見 數位學院 中的 HW2 技術報告。
+若僅監聽 `127.0.0.1`，容器可能無法連線。本次實測透過停止舊 Ollama 服務，在 PowerShell 設定以下變數後重新啟動，成功恢復連線：
+
+```powershell
+$env:OLLAMA_HOST = "0.0.0.0:11434"
+ollama serve
+```
+
+也可於 Windows 使用者環境變數設定 `OLLAMA_HOST`，重新啟動 Ollama 後生效。保留服務終端機，另外開一個終端機執行容器測試。此設定會監聽所有 IPv4 介面，應維持防火牆啟用並限制存取至可信介面，不應公開至公用網路或網際網路。測試完成後可停止服務，或恢復僅本機監聽。若仍逾時，檢查主機名稱解析、WSL2 網路及防火牆，不應直接停用防火牆。
+
+### 已知限制及 HW4 方向
+
+- LLM 可能加入不相關關鍵字，造成原本可命中的條文排名降低。
+- 模糊性判定及證據分類仍可能誤判；JSON Schema 只能限制格式，不能保證語意正確。
+- 正確引用不代表回答忠於原文，仍可能漏掉必要條件或錯解條文。
+- 兩階段模型呼叫增加推理成本；HW4 可評估條件式呼叫、結合原始及改寫查詢、證據一致性驗證及語意檢索。
+- 知識庫範圍及文件版本固定，需另行維護。

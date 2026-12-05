@@ -41,6 +41,28 @@ ALIASES = {
 }
 
 
+# HW3 新增的正式檢索詞；原始詞彙表維持不變。
+EXTRA_ALIASES = {
+    "獎懲": ["獎懲"],
+    "記過": ["記過", "記小過", "記大過"],
+    "銷過資格": ["未達記大過", "得申請銷過"],
+    "休學": ["休學"],
+    "復學": ["復學"],
+    "考試缺考": ["未能參加考試", "考試假"],
+    "考試期間": ["期中、期末考試", "考試期間"],
+    "定期察看": ["定期察看"],
+    "准假權責": ["准假權責", "主任核准", "主任核定"],
+    "補辦請假": ["補辦請假", "逾期未辦理"],
+    "安胎假": ["安胎"],
+    "產前假": ["產前假"],
+    "分娩假": ["分娩"],
+    "流產假": ["流產"],
+    "陪產假": ["陪產"],
+    "歲時祭儀假": ["歲時祭儀"],
+    "獎懲紀錄": ["獎懲紀錄", "懲處紀錄", "原有獎懲"],
+    "申請程序": ["申請", "程序", "辦理"],
+}
+
 def extract_query_terms(query: str) -> list[str]:
     """抽取查詢中出現的領域關鍵字。先匹配長詞以降低重疊。"""
     query = query.replace(" ", "").strip()
@@ -59,7 +81,7 @@ def match_term(term: str, text: str) -> bool:
 
 
 def search_documents(query: str, top_k: int = 3,
-                     threshold: float = 0.5, index_path=DEFAULT_INDEX) -> dict:
+                     threshold: float = 0.5, index_path=DEFAULT_INDEX, *, keywords=None) -> dict:
     """回傳 status / decision inputs / ranked evidence。
 
     Score = matching query terms / all extracted query terms.
@@ -73,13 +95,20 @@ def search_documents(query: str, top_k: int = 3,
         data = json.loads(Path(index_path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         return {"status": "error", "reason": "index_unavailable", "detail": str(exc), "results": []}
-    keywords = extract_query_terms(query)
+    if keywords is None:
+        keywords = extract_query_terms(query)
+        vocabulary = ALIASES
+    else:
+        vocabulary = {**ALIASES, **EXTRA_ALIASES}
+        if not isinstance(keywords, list) or not all(isinstance(k, str) and k in vocabulary for k in keywords):
+            return {"status": "error", "reason": "invalid_keywords", "results": []}
+        keywords = list(dict.fromkeys(keywords))
     if not keywords:
         return {"status": "no_result", "reason": "no_recognized_keywords", "query_keywords": [], "results": []}
 
     matches = []
     for sec in data["sections"]:
-        matched = [term for term in keywords if match_term(term, sec["content"])]
+        matched = [term for term in keywords if any(v in sec["content"] for v in vocabulary[term])]
         score = round(len(matched) / len(keywords), 3)
         if matched and score >= threshold:
             matches.append({

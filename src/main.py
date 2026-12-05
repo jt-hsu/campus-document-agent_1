@@ -5,10 +5,11 @@ from agent import run_agent
 
 
 def main():
-    parser = argparse.ArgumentParser(description="國立臺北大學校園規章問答 Agent (HW2)")
+    parser = argparse.ArgumentParser(description="國立臺北大學校園規章問答 Agent (HW3)")
     parser.add_argument("question", nargs="*", help="規章問題；未指定則進入互動模式")
     parser.add_argument("--trace", action="store_true", help="印出完整 Agent 執行追蹤")
     parser.add_argument("--json", action="store_true", help="輸出機器可讀的完整 JSON")
+    parser.add_argument("--mode", choices=("baseline", "enhanced"), default="enhanced", help="選擇 HW2 或 HW3 流程")
     args = parser.parse_args()
 
     if args.question:
@@ -30,7 +31,7 @@ def main():
                 break
             if q.lower() in ("exit", "quit"):
                 break
-        output = run_agent(q)
+        output = run_agent(q, mode=args.mode)
         if args.json:
             print(json.dumps(output, ensure_ascii=False, indent=2))
         else:

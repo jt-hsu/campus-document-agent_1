@@ -4,17 +4,42 @@ Search relevance and answer sufficiency are separate stages.
 """
 from llm_client import chat_with_ollama, LLMConnectionError, LLMResponseError
 from search_tool import search_documents
+from query_understanding import analyze_query, validate_analysis
 
 
-def run_agent(question: str, *, search_fn=search_documents, llm_fn=chat_with_ollama) -> dict:
+def run_agent(question: str, *, search_fn=search_documents, llm_fn=None, mode="baseline", query_fn=analyze_query) -> dict:
     trace = [{"step": "User Input", "detail": question}]
     if not isinstance(question, str) or not question.strip():
         trace.append({"step": "Agent Decision", "detail": "empty_query：拒絕空白輸入"})
         return {"status": "invalid_input", "answer": "請輸入有效的校園規章問題。", "sources": [], "trace": trace}
 
+    if mode not in ("baseline", "enhanced"):
+        raise ValueError("unknown agent mode")
+    if llm_fn is None:
+        llm_fn = lambda q, e: chat_with_ollama(q, e, enhanced=(mode == "enhanced"))
+    if mode == "enhanced":
+        trace.append({"step": "Agent Decision", "detail": "呼叫 Ollama 分析查詢意圖"})
+        try:
+            analysis = validate_analysis(query_fn(question))
+        except (LLMConnectionError, LLMResponseError) as exc:
+            status = "llm_connection_error" if isinstance(exc, LLMConnectionError) else "llm_response_error"
+            trace.append({"step": "Query Understanding Error", "detail": str(exc)})
+            return {"status": status, "answer": "查詢理解失敗，無法安全完成查詢。",
+                    "detail": str(exc), "sources": [], "trace": trace}
+        trace.append({"step": "Query Understanding", **analysis})
+        if analysis["action"] == "clarify":
+            return {"status": "clarification_needed", "answer": analysis["clarification"],
+                    "sources": [], "trace": trace}
+        if analysis["action"] == "refuse":
+            return {"status": "no_result", "answer": "此問題超出目前收錄的規章範圍，無法確認答案。",
+                    "sources": [], "trace": trace}
+        search_input = {"query": analysis["rewritten_query"], "top_k": 3, "threshold": 0.5,
+                        "keywords": analysis["keywords"]}
+    else:
+        search_input = {"query": question, "top_k": 3, "threshold": 0.5}
     trace.append({"step": "Agent Decision", "detail": "輸入有效，呼叫 Document Search Tool"})
-    trace.append({"step": "Tool Call", "tool": "search_documents", "input": {"query": question, "top_k": 3, "threshold": 0.5}})
-    search = search_fn(question, top_k=3, threshold=0.5)
+    trace.append({"step": "Tool Call", "tool": "search_documents", "input": search_input})
+    search = search_fn(**search_input)
     trace.append({"step": "Observation", "status": search.get("status"),
                   "query_keywords": search.get("query_keywords", []),
                   "results": [
@@ -27,7 +52,7 @@ def run_agent(question: str, *, search_fn=search_documents, llm_fn=chat_with_oll
         return {"status": "tool_error", "answer": "文件搜尋工具發生錯誤，無法完成查詢。",
                 "detail": search.get("reason"), "sources": [], "trace": trace}
     if search.get("status") != "success" or not search.get("results"):
-        trace.append({"step": "Agent Decision", "detail": "無符合門檻的候選段落，不呼叫 LLM"})
+        trace.append({"step": "Agent Decision", "detail": "無符合門檻的候選段落，不呼叫 LLM" if mode == "baseline" else "無符合門檻的候選段落，不呼叫回答模型"})
         return {"status": "no_result", "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
                 "sources": [], "trace": trace}
 
@@ -44,6 +69,8 @@ def run_agent(question: str, *, search_fn=search_documents, llm_fn=chat_with_oll
         return {"status": "llm_response_error", "answer": "LLM 回傳格式異常，無法產生可信的回答。",
                 "detail": str(exc), "sources": [], "trace": trace}
 
+    if mode == "enhanced" and "coverage" in result:
+        trace.append({"step": "Evidence Sufficiency", "coverage": result["coverage"]})
     valid_ids = {f"E{i}": item for i, item in enumerate(evidence, start=1)}
     selected = list(dict.fromkeys(result.get("evidence_ids", [])))
     # This check validates evidence IDs/format, not the semantic truth of the LLM's answer.

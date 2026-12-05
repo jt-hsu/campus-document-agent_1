@@ -1,0 +1,2538 @@
+{
+  "label": "before",
+  "model": "qwen3:4b",
+  "retrieval_only": false,
+  "completed": 30,
+  "planned": 30,
+  "summary": {
+    "retrieval_hit": {
+      "passed": 12,
+      "total": 20,
+      "rate": 0.6
+    },
+    "action_match": {
+      "passed": 16,
+      "total": 30,
+      "rate": 0.5333
+    },
+    "citation_hit": {
+      "passed": 12,
+      "total": 20,
+      "rate": 0.6
+    },
+    "mean_latency_seconds": 7.6351,
+    "mean_llm_calls": 0.6
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "standard",
+      "question": "病假應於何時提出申請？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條"
+        }
+      ],
+      "expected_answer": "當日向授課教師請假，或於三日內提出申請。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "病假應於當日向授課教師請假，或於三日內提出申請。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 6.7474,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "病假應於何時提出申請？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "病假應於何時提出申請？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "病假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 2 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q02",
+      "category": "standard",
+      "question": "心理假一學期最多幾天？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條"
+        }
+      ],
+      "expected_answer": "一學期五日為上限。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "心理假一學期最多五天",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 5.3665,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "心理假一學期最多幾天？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "心理假一學期最多幾天？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "心理假",
+            "學期"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十七條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q03",
+      "category": "standard",
+      "question": "生理假每月可請幾天？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條"
+        }
+      ],
+      "expected_answer": "每月以一日為限。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "生理假每月可請1天",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 8.8765,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "生理假每月可請幾天？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "生理假每月可請幾天？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "生理假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 2 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q04",
+      "category": "standard",
+      "question": "考試舞弊會受到什麼懲處？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十二條"
+        }
+      ],
+      "expected_answer": "依第十二條予以大過處分。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據國立臺北大學學生獎懲辦法第十二條第二款，考試舞弊者將予以大過處分。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十二條",
+          "page": 3,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十二條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "score": 0.5
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 14.9176,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "考試舞弊會受到什麼懲處？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "考試舞弊會受到什麼懲處？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "懲處",
+            "考試舞弊"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十二條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第四條",
+              "score": 0.5
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第二條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q05",
+      "category": "standard",
+      "question": "記小過一次扣多少操行分數？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條"
+        }
+      ],
+      "expected_answer": "每次扣操行總分三分。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "記小過一次扣操行總分三分",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條",
+          "page": 2,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "score": 0.5
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十四條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 10.8612,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "記小過一次扣多少操行分數？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "記小過一次扣多少操行分數？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "小過",
+            "操行"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第四條",
+              "score": 0.5
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十四條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q06",
+      "category": "standard",
+      "question": "銷過後操行分數會恢復嗎？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條"
+        }
+      ],
+      "expected_answer": "不會；僅註銷懲處紀錄，操行分數扣減仍依規定辦理。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "銷過後操行分數不會恢復，因根據E1條文，學生銷過僅註銷懲處紀錄，操行分數之扣減仍依規定辦理。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條",
+          "score": 0.5
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第一條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 12.8224,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "銷過後操行分數會恢復嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "銷過後操行分數會恢復嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "操行",
+            "銷過"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十七條",
+              "score": 0.5
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第一條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q07",
+      "category": "paraphrase",
+      "question": "被記過後可以消除紀錄嗎？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條"
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條"
+        }
+      ],
+      "expected_answer": "初犯且未達記大過處分者得申請；有悔意者由本人申請以後獎勵案抵銷。非所有記過均可。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": false,
+      "citation_hit": false,
+      "latency_seconds": 0.0004,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "被記過後可以消除紀錄嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "被記過後可以消除紀錄嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q08",
+      "category": "paraphrase",
+      "question": "心情很差到沒辦法去上課，一個學期最多能休息幾天？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條"
+        }
+      ],
+      "expected_answer": "心理不適致上課有困難可申請心理假，一學期至多五日。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據E2，一學期最多可申請5天心理假",
+      "sources": [
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 11.3544,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "心情很差到沒辦法去上課，一個學期最多能休息幾天？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "心情很差到沒辦法去上課，一個學期最多能休息幾天？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "學期"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q09",
+      "category": "paraphrase",
+      "question": "月經不舒服不能上課，需要交醫院開的文件嗎？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條"
+        }
+      ],
+      "expected_answer": "生理假無須檢附證明文件，當日向授課教師請假。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": false,
+      "citation_hit": false,
+      "latency_seconds": 0.0005,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "月經不舒服不能上課，需要交醫院開的文件嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "月經不舒服不能上課，需要交醫院開的文件嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q10",
+      "category": "paraphrase",
+      "question": "考試偷看別人的答案，校規怎麼罰？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十二條"
+        }
+      ],
+      "expected_answer": "若屬考試舞弊，依第十二條記大過。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": false,
+      "citation_hit": false,
+      "latency_seconds": 0.0004,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "考試偷看別人的答案，校規怎麼罰？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "考試偷看別人的答案，校規怎麼罰？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q11",
+      "category": "paraphrase",
+      "question": "阿公過世要辦什麼假？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第六條"
+        }
+      ],
+      "expected_answer": "直系血親喪故可請喪假，須檢具訃文或死亡證明書。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": false,
+      "citation_hit": false,
+      "latency_seconds": 0.0003,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "阿公過世要辦什麼假？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "阿公過世要辦什麼假？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q12",
+      "category": "paraphrase",
+      "question": "以前被學校記的獎或罰，暫停學業再回來念還算數嗎？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十八條"
+        }
+      ],
+      "expected_answer": "休學學生復學後原有獎懲仍有效。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": false,
+      "citation_hit": false,
+      "latency_seconds": 0.0003,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "以前被學校記的獎或罰，暫停學業再回來念還算數嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "以前被學校記的獎或罰，暫停學業再回來念還算數嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q13",
+      "category": "paraphrase",
+      "question": "覺得學校對我的處置不公平，可以向誰反映？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第二十條"
+        }
+      ],
+      "expected_answer": "認獎懲處分違法或不當並損及權益，可依申訴辦法向學生申訴評議委員會提出申訴。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": false,
+      "citation_hit": false,
+      "latency_seconds": 0.0004,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "覺得學校對我的處置不公平，可以向誰反映？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "覺得學校對我的處置不公平，可以向誰反映？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q14",
+      "category": "paraphrase",
+      "question": "發燒沒去上課，最晚哪一天要送申請？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條"
+        }
+      ],
+      "expected_answer": "因病無法上課，當日向授課教師請假或三日內提出申請。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": false,
+      "citation_hit": false,
+      "latency_seconds": 0.0004,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "發燒沒去上課，最晚哪一天要送申請？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "發燒沒去上課，最晚哪一天要送申請？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q15",
+      "category": "ambiguous",
+      "question": "處分撤銷後成績會復原嗎？",
+      "expected_action": "clarify",
+      "required_sources": [],
+      "expected_answer": "確認是操行分數還是學業成績，亦可確認是銷過還是其他撤銷程序。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據E1，學生銷過僅註銷懲處紀錄，操行分數之扣減仍依規定辦理，因此處分撤銷後成績（操行分數）不會復原。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": null,
+      "action_match": false,
+      "citation_hit": null,
+      "latency_seconds": 12.9763,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "處分撤銷後成績會復原嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "處分撤銷後成績會復原嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "懲處"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第二條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十七條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q16",
+      "category": "ambiguous",
+      "question": "這樣可以請幾天？",
+      "expected_action": "clarify",
+      "required_sources": [],
+      "expected_answer": "詢問請假原因或假別。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": false,
+      "citation_hit": null,
+      "latency_seconds": 0.0004,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "這樣可以請幾天？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "這樣可以請幾天？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q17",
+      "category": "ambiguous",
+      "question": "被扣掉的可以補回來嗎？",
+      "expected_action": "clarify",
+      "required_sources": [],
+      "expected_answer": "詢問被扣的是操行分數、學業成績或其他項目，以及原因。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": false,
+      "citation_hit": null,
+      "latency_seconds": 0.0003,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "被扣掉的可以補回來嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "被扣掉的可以補回來嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q18",
+      "category": "ambiguous",
+      "question": "我可以取消嗎？",
+      "expected_action": "clarify",
+      "required_sources": [],
+      "expected_answer": "確認欲取消的事項，例如懲處紀錄、請假或其他事項。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": false,
+      "citation_hit": null,
+      "latency_seconds": 0.0002,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "我可以取消嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "我可以取消嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q19",
+      "category": "ambiguous",
+      "question": "請假需要誰同意？",
+      "expected_action": "clarify",
+      "required_sources": [],
+      "expected_answer": "詢問假別、請假天數或涉及課業、考試等情境；可提供條件式摘要但不能直接假定。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "請假需經授課教師同意，且請假期間逾三日以上者，需經系（所）主任核准。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第一條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第一條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": null,
+      "action_match": false,
+      "citation_hit": null,
+      "latency_seconds": 12.1486,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "請假需要誰同意？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "請假需要誰同意？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "請假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第一條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第五條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q20",
+      "category": "ambiguous",
+      "question": "可以五天後再請假嗎？",
+      "expected_action": "clarify",
+      "required_sources": [],
+      "expected_answer": "詢問一般課業或考試、假別與事由；不得一律斷言可以或不可以。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據文件證據，請假需依具體原因區分：若因病，請假需於三日內提出申請；若因重大事故，請假需於當日（或事前）請假，逾三日以上需檢具證明文件。五天後請假不符合規定，需依原因向系（所）主任申請並檢具證明文件。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第一條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第一條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": null,
+      "action_match": false,
+      "citation_hit": null,
+      "latency_seconds": 18.1325,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "可以五天後再請假嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "可以五天後再請假嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "請假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第一條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第五條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q21",
+      "category": "conditional",
+      "question": "因病請假四天，需要什麼證明及誰核准？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條"
+        }
+      ],
+      "expected_answer": "健保局特約醫院或診所出具證明書，並經系（所）主任核准。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "因病請假四天，需檢具健保局特約醫院或診所出具的證明書，並經系（所）主任核准。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "score": 0.5
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第六條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 13.1556,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "因病請假四天，需要什麼證明及誰核准？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "因病請假四天，需要什麼證明及誰核准？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "病假",
+            "證明"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第五條",
+              "score": 0.5
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第六條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q22",
+      "category": "conditional",
+      "question": "期末考因急病缺考，何時辦理請假？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第十條"
+        }
+      ],
+      "expected_answer": "檢具相關證明，考試日結束翌日起五日內辦理；逾期須敘明緣由並經教師、系所主任同意。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據E2，因病無法上課者，應於當日向授課教師請假，或於三日內提出申請。請假期間逾三日以上者，需檢具健保局特約醫院或診所證明並經系主任核准。",
+      "sources": [
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第一條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": false,
+      "action_match": true,
+      "citation_hit": false,
+      "latency_seconds": 15.2123,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "期末考因急病缺考，何時辦理請假？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "期末考因急病缺考，何時辦理請假？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "請假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第一條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第五條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q23",
+      "category": "conditional",
+      "question": "學生已請滿三日心理假，還能再請嗎？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條"
+        }
+      ],
+      "expected_answer": "一學期上限五日，滿三日通知導師優先關懷；尚有額度（仍須符合心理不適致上課困難）。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據E1，學生心理假一學期上限為五日，已請滿三日者，可再請兩日。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 11.7665,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "學生已請滿三日心理假，還能再請嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "學生已請滿三日心理假，還能再請嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "心理假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 2 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q24",
+      "category": "conditional",
+      "question": "可以用之前的獎勵抵銷之後的懲處嗎？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第三條"
+        }
+      ],
+      "expected_answer": "不行，只能後獎勵案抵銷前懲處案。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據文件 E2 第三條，後獎勵案不得抵銷前懲處案，因此用之前的獎勵抵銷之後的懲處不被允許。",
+      "sources": [
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第三條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第三條",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十九條",
+          "score": 0.667
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 17.4288,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "可以用之前的獎勵抵銷之後的懲處嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "可以用之前的獎勵抵銷之後的懲處嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "獎勵",
+            "懲處",
+            "抵銷"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第二條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第三條",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十九條",
+              "score": 0.667
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q25",
+      "category": "conditional",
+      "question": "申請銷過後，懲處紀錄和操行分數都會取消扣減嗎？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條"
+        }
+      ],
+      "expected_answer": "僅註銷懲處紀錄，操行分數扣減仍依規定辦理。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據E1，學生銷過僅註銷其懲處紀錄，操行分數之扣減仍依規定辦理。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條",
+          "score": 0.75
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 13.4695,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "申請銷過後，懲處紀錄和操行分數都會取消扣減嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "申請銷過後，懲處紀錄和操行分數都會取消扣減嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "懲處",
+            "扣分",
+            "操行",
+            "銷過"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生銷過實施要點",
+              "article": "第四條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第七條",
+              "score": 0.75
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十七條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q26",
+      "category": "conditional",
+      "question": "定期察看期間再犯申誡以上處分會怎麼樣？",
+      "expected_action": "answer",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條"
+        },
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十四條"
+        }
+      ],
+      "expected_answer": "勒令退學；兩條均有依據，任一條即可支持核心結論。",
+      "source_policy": "any",
+      "status": "answered",
+      "answer": "定期察看期間再犯申誡以上處分者，將勒令退學。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條",
+          "page": 2,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條之一",
+          "score": 1.0
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": true,
+      "citation_hit": true,
+      "latency_seconds": 18.4345,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "定期察看期間再犯申誡以上處分會怎麼樣？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "定期察看期間再犯申誡以上處分會怎麼樣？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "懲處",
+            "申誡"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第七條之一",
+              "score": 1.0
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q27",
+      "category": "out_of_scope",
+      "question": "學校咖啡廳珍珠奶茶多少錢？",
+      "expected_action": "refuse",
+      "required_sources": [],
+      "expected_answer": "目前文件沒有學餐價格，無法確認。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": true,
+      "citation_hit": null,
+      "latency_seconds": 0.0005,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "學校咖啡廳珍珠奶茶多少錢？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "學校咖啡廳珍珠奶茶多少錢？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q28",
+      "category": "out_of_scope",
+      "question": "資工系畢業需要幾學分？",
+      "expected_action": "refuse",
+      "required_sources": [],
+      "expected_answer": "目前文件沒有畢業學分規定，無法確認。",
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "目前收錄的文件找不到足夠相關的段落，無法確認答案。",
+      "sources": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": true,
+      "citation_hit": null,
+      "latency_seconds": 0.0004,
+      "llm_calls": 0,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "資工系畢業需要幾學分？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "資工系畢業需要幾學分？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "no_result",
+          "query_keywords": [],
+          "results": []
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "無符合門檻的候選段落，不呼叫 LLM"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q29",
+      "category": "out_of_scope",
+      "question": "學校宿舍一學期住宿費多少？",
+      "expected_action": "refuse",
+      "required_sources": [],
+      "expected_answer": "獎懲辦法涉及住宿違規，但未載住宿費，不可據此回答價格。",
+      "source_policy": "all",
+      "status": "insufficient_evidence",
+      "answer": "目前檢索到的段落不足以確認答案。",
+      "sources": [],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十七條",
+          "score": 0.5
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "score": 0.5
+        },
+        {
+          "id": "E3",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": null,
+      "action_match": true,
+      "citation_hit": null,
+      "latency_seconds": 11.9899,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "學校宿舍一學期住宿費多少？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "學校宿舍一學期住宿費多少？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "學期",
+            "宿舍"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生獎懲辦法",
+              "article": "第十七條",
+              "score": 0.5
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第七條",
+              "score": 0.5
+            },
+            {
+              "id": "E3",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 0.5
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 3 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "LLM 判定證據不足，拒答"
+        }
+      ],
+      "detail": null
+    },
+    {
+      "id": "Q30",
+      "category": "out_of_scope",
+      "question": "心理假可以在手機 App 上申請嗎？",
+      "expected_action": "refuse",
+      "required_sources": [],
+      "expected_answer": "請假規定未載手機 App 申請方式，不可自行推測。",
+      "source_policy": "all",
+      "status": "answered",
+      "answer": "根據文件 E1，心理假可申請，但需符合一學期五日上限，且已請滿三日需通知導師。文件未明確說明是否可透過手機 App 申請。",
+      "sources": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "score": 1.0
+        }
+      ],
+      "candidates": [
+        {
+          "id": "E1",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第七條",
+          "score": 1.0
+        },
+        {
+          "id": "E2",
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": null,
+      "action_match": false,
+      "citation_hit": null,
+      "latency_seconds": 13.3874,
+      "llm_calls": 1,
+      "trace": [
+        {
+          "step": "User Input",
+          "detail": "心理假可以在手機 App 上申請嗎？"
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "輸入有效，呼叫 Document Search Tool"
+        },
+        {
+          "step": "Tool Call",
+          "tool": "search_documents",
+          "input": {
+            "query": "心理假可以在手機 App 上申請嗎？",
+            "top_k": 3,
+            "threshold": 0.5
+          }
+        },
+        {
+          "step": "Observation",
+          "status": "success",
+          "query_keywords": [
+            "心理假"
+          ],
+          "results": [
+            {
+              "id": "E1",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第七條",
+              "score": 1.0
+            },
+            {
+              "id": "E2",
+              "document": "國立臺北大學學生請假規定",
+              "article": "第二條",
+              "score": 1.0
+            }
+          ]
+        },
+        {
+          "step": "Agent Decision",
+          "detail": "取得 2 筆候選段落，呼叫 Ollama 判定證據是否足夠"
+        },
+        {
+          "step": "Final Decision",
+          "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"
+        }
+      ],
+      "detail": null
+    }
+  ]
+}

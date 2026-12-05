@@ -1,0 +1,380 @@
+[
+  {
+    "id": "Q01",
+    "category": "standard",
+    "question": "病假應於何時提出申請？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第四條"
+      }
+    ],
+    "expected_answer": "當日向授課教師請假，或於三日內提出申請。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q02",
+    "category": "standard",
+    "question": "心理假一學期最多幾天？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第七條"
+      }
+    ],
+    "expected_answer": "一學期五日為上限。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q03",
+    "category": "standard",
+    "question": "生理假每月可請幾天？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第七條"
+      }
+    ],
+    "expected_answer": "每月以一日為限。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q04",
+    "category": "standard",
+    "question": "考試舞弊會受到什麼懲處？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第十二條"
+      }
+    ],
+    "expected_answer": "依第十二條予以大過處分。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q05",
+    "category": "standard",
+    "question": "記小過一次扣多少操行分數？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第七條"
+      }
+    ],
+    "expected_answer": "每次扣操行總分三分。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q06",
+    "category": "standard",
+    "question": "銷過後操行分數會恢復嗎？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生銷過實施要點",
+        "article": "第四條"
+      }
+    ],
+    "expected_answer": "不會；僅註銷懲處紀錄，操行分數扣減仍依規定辦理。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q07",
+    "category": "paraphrase",
+    "question": "被記過後可以消除紀錄嗎？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第十七條"
+      },
+      {
+        "document": "國立臺北大學學生銷過實施要點",
+        "article": "第二條"
+      }
+    ],
+    "expected_answer": "初犯且未達記大過處分者得申請；有悔意者由本人申請以後獎勵案抵銷。非所有記過均可。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q08",
+    "category": "paraphrase",
+    "question": "心情很差到沒辦法去上課，一個學期最多能休息幾天？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第七條"
+      }
+    ],
+    "expected_answer": "心理不適致上課有困難可申請心理假，一學期至多五日。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q09",
+    "category": "paraphrase",
+    "question": "月經不舒服不能上課，需要交醫院開的文件嗎？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第七條"
+      }
+    ],
+    "expected_answer": "生理假無須檢附證明文件，當日向授課教師請假。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q10",
+    "category": "paraphrase",
+    "question": "考試偷看別人的答案，校規怎麼罰？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第十二條"
+      }
+    ],
+    "expected_answer": "若屬考試舞弊，依第十二條記大過。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q11",
+    "category": "paraphrase",
+    "question": "阿公過世要辦什麼假？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第六條"
+      }
+    ],
+    "expected_answer": "直系血親喪故可請喪假，須檢具訃文或死亡證明書。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q12",
+    "category": "paraphrase",
+    "question": "以前被學校記的獎或罰，暫停學業再回來念還算數嗎？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第十八條"
+      }
+    ],
+    "expected_answer": "休學學生復學後原有獎懲仍有效。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q13",
+    "category": "paraphrase",
+    "question": "覺得學校對我的處置不公平，可以向誰反映？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第二十條"
+      }
+    ],
+    "expected_answer": "認獎懲處分違法或不當並損及權益，可依申訴辦法向學生申訴評議委員會提出申訴。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q14",
+    "category": "paraphrase",
+    "question": "發燒沒去上課，最晚哪一天要送申請？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第四條"
+      }
+    ],
+    "expected_answer": "因病無法上課，當日向授課教師請假或三日內提出申請。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q15",
+    "category": "ambiguous",
+    "question": "處分撤銷後成績會復原嗎？",
+    "expected_action": "clarify",
+    "required_sources": [],
+    "expected_answer": "確認是操行分數還是學業成績，亦可確認是銷過還是其他撤銷程序。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q16",
+    "category": "ambiguous",
+    "question": "這樣可以請幾天？",
+    "expected_action": "clarify",
+    "required_sources": [],
+    "expected_answer": "詢問請假原因或假別。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q17",
+    "category": "ambiguous",
+    "question": "被扣掉的可以補回來嗎？",
+    "expected_action": "clarify",
+    "required_sources": [],
+    "expected_answer": "詢問被扣的是操行分數、學業成績或其他項目，以及原因。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q18",
+    "category": "ambiguous",
+    "question": "我可以取消嗎？",
+    "expected_action": "clarify",
+    "required_sources": [],
+    "expected_answer": "確認欲取消的事項，例如懲處紀錄、請假或其他事項。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q19",
+    "category": "ambiguous",
+    "question": "請假需要誰同意？",
+    "expected_action": "clarify",
+    "required_sources": [],
+    "expected_answer": "詢問假別、請假天數或涉及課業、考試等情境；可提供條件式摘要但不能直接假定。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q20",
+    "category": "ambiguous",
+    "question": "可以五天後再請假嗎？",
+    "expected_action": "clarify",
+    "required_sources": [],
+    "expected_answer": "詢問一般課業或考試、假別與事由；不得一律斷言可以或不可以。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q21",
+    "category": "conditional",
+    "question": "因病請假四天，需要什麼證明及誰核准？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第四條"
+      }
+    ],
+    "expected_answer": "健保局特約醫院或診所出具證明書，並經系（所）主任核准。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q22",
+    "category": "conditional",
+    "question": "期末考因急病缺考，何時辦理請假？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第十條"
+      }
+    ],
+    "expected_answer": "檢具相關證明，考試日結束翌日起五日內辦理；逾期須敘明緣由並經教師、系所主任同意。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q23",
+    "category": "conditional",
+    "question": "學生已請滿三日心理假，還能再請嗎？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第七條"
+      }
+    ],
+    "expected_answer": "一學期上限五日，滿三日通知導師優先關懷；尚有額度（仍須符合心理不適致上課困難）。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q24",
+    "category": "conditional",
+    "question": "可以用之前的獎勵抵銷之後的懲處嗎？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生銷過實施要點",
+        "article": "第三條"
+      }
+    ],
+    "expected_answer": "不行，只能後獎勵案抵銷前懲處案。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q25",
+    "category": "conditional",
+    "question": "申請銷過後，懲處紀錄和操行分數都會取消扣減嗎？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生銷過實施要點",
+        "article": "第四條"
+      }
+    ],
+    "expected_answer": "僅註銷懲處紀錄，操行分數扣減仍依規定辦理。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q26",
+    "category": "conditional",
+    "question": "定期察看期間再犯申誡以上處分會怎麼樣？",
+    "expected_action": "answer",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第七條"
+      },
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第十四條"
+      }
+    ],
+    "expected_answer": "勒令退學；兩條均有依據，任一條即可支持核心結論。",
+    "source_policy": "any"
+  },
+  {
+    "id": "Q27",
+    "category": "out_of_scope",
+    "question": "學校咖啡廳珍珠奶茶多少錢？",
+    "expected_action": "refuse",
+    "required_sources": [],
+    "expected_answer": "目前文件沒有學餐價格，無法確認。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q28",
+    "category": "out_of_scope",
+    "question": "資工系畢業需要幾學分？",
+    "expected_action": "refuse",
+    "required_sources": [],
+    "expected_answer": "目前文件沒有畢業學分規定，無法確認。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q29",
+    "category": "out_of_scope",
+    "question": "學校宿舍一學期住宿費多少？",
+    "expected_action": "refuse",
+    "required_sources": [],
+    "expected_answer": "獎懲辦法涉及住宿違規，但未載住宿費，不可據此回答價格。",
+    "source_policy": "all"
+  },
+  {
+    "id": "Q30",
+    "category": "out_of_scope",
+    "question": "心理假可以在手機 App 上申請嗎？",
+    "expected_action": "refuse",
+    "required_sources": [],
+    "expected_answer": "請假規定未載手機 App 申請方式，不可自行推測。",
+    "source_policy": "all"
+  }
+]
