@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from agent import run_agent
 from search_tool import search_documents
+from final_retrieval import raw_search
 from llm_client import chat_with_ollama
 from query_understanding import analyze_query
 
@@ -38,7 +39,7 @@ def evaluate(case, retrieval_only=False, mode="baseline"):
     def counted_llm(*args, **kwargs):
         nonlocal calls
         calls += 1
-        return chat_with_ollama(*args, enhanced=(mode == "enhanced"), **kwargs)
+        return chat_with_ollama(*args, enhanced=(mode in ("enhanced","final")), final=(mode=="final"), **kwargs)
 
     def counted_query(question):
         nonlocal calls
@@ -47,7 +48,7 @@ def evaluate(case, retrieval_only=False, mode="baseline"):
 
     start = time.perf_counter()
     if retrieval_only:
-        result = search_documents(case['question'])
+        result = raw_search(case['question']) if mode == 'final' else search_documents(case['question'])
         candidates = result.get('results', [])
         result = {'status': result['status'], 'answer': '', 'sources': [], 'trace': []}
     else:
@@ -56,7 +57,7 @@ def evaluate(case, retrieval_only=False, mode="baseline"):
                       if step.get('step') == 'Observation' for item in step.get('results', [])]
     elapsed = time.perf_counter() - start
     return {**case, 'status': result['status'], 'answer': result.get('answer', ''),
-            'sources': result.get('sources', []), 'candidates': candidates,
+            'sources': result.get('sources', []), 'evidence_quotes': result.get('evidence_quotes', []), 'candidates': candidates,
             'retrieval_hit': source_match(case, candidates),
             'action_match': None if retrieval_only else action_match(case['expected_action'], result['status']),
             'citation_hit': None if retrieval_only else source_match(case, result.get('sources', [])),
@@ -75,7 +76,8 @@ def main():
     parser.add_argument('--label', default='before')
     parser.add_argument('--limit', type=int)
     parser.add_argument('--retrieval-only', action='store_true')
-    parser.add_argument('--mode', choices=('baseline', 'enhanced'), default='baseline')
+    parser.add_argument('--mode', choices=('baseline', 'enhanced', 'final'), default='final')
+    parser.add_argument('--dataset', choices=('test_dataset.json','holdout_dataset.json'), default='test_dataset.json')
     args = parser.parse_args()
     if args.retrieval_only and args.mode == 'enhanced':
         parser.error('enhanced mode requires LLM query understanding; omit --retrieval-only')
@@ -84,7 +86,7 @@ def main():
     if not args.label.replace('_', '').replace('-', '').isalnum():
         parser.error('invalid label')
     folder = Path(__file__).resolve().parent
-    cases = json.loads((folder / 'test_dataset.json').read_text(encoding='utf-8'))
+    cases = json.loads((folder / args.dataset).read_text(encoding='utf-8'))
     if args.limit:
         cases = cases[:args.limit]
     out = folder / 'results'
@@ -104,10 +106,10 @@ def main():
         summary['mean_latency_seconds'] = round(sum(r['latency_seconds'] for r in rows)/len(rows), 4)
         summary['mean_llm_calls'] = None if args.retrieval_only else round(sum(r['llm_calls'] for r in rows)/len(rows), 4)
         json_path.write_text(json.dumps({'label': args.label, 'model': os.getenv('OLLAMA_MODEL', 'qwen3:4b'),
-            'retrieval_only': args.retrieval_only, 'mode': args.mode, 'completed': len(rows), 'planned': len(cases),
+            'retrieval_only': args.retrieval_only, 'mode': args.mode, 'dataset': args.dataset, 'completed': len(rows), 'planned': len(cases),
             'summary': summary, 'cases': rows}, ensure_ascii=False, indent=2), encoding='utf-8')
     # 語意忠實性及澄清品質需人工核對，不能只靠狀態或來源 ID。
-    fields = ['id','category','question','expected_action','expected_answer','required_sources','status','answer','sources',
+    fields = ['id','category','question','expected_action','expected_answer','required_sources','status','answer','sources','evidence_quotes',
               'retrieval_hit','action_match','citation_hit','latency_seconds','llm_calls','manual_pass','review_note']
     with csv_path.open('w', encoding='utf-8-sig', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')
@@ -115,6 +117,7 @@ def main():
         for row in rows:
             writer.writerow({**row, 'sources': json.dumps(row['sources'], ensure_ascii=False),
                              'required_sources': json.dumps(row['required_sources'], ensure_ascii=False),
+                             'evidence_quotes': json.dumps(row['evidence_quotes'], ensure_ascii=False),
                              'manual_pass': '', 'review_note': ''})
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     print(json_path)

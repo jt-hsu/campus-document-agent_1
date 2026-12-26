@@ -5,6 +5,8 @@ Search relevance and answer sufficiency are separate stages.
 from llm_client import chat_with_ollama, LLMConnectionError, LLMResponseError
 from search_tool import search_documents
 from query_understanding import analyze_query, validate_analysis
+from final_retrieval import raw_search, scope_block, can_skip_analysis, sanitize_expansion, fuse
+from llm_client import validate_final_evidence
 
 
 def run_agent(question: str, *, search_fn=search_documents, llm_fn=None, mode="baseline", query_fn=analyze_query) -> dict:
@@ -13,11 +15,24 @@ def run_agent(question: str, *, search_fn=search_documents, llm_fn=None, mode="b
         trace.append({"step": "Agent Decision", "detail": "empty_query：拒絕空白輸入"})
         return {"status": "invalid_input", "answer": "請輸入有效的校園規章問題。", "sources": [], "trace": trace}
 
-    if mode not in ("baseline", "enhanced"):
+    if mode not in ("baseline", "enhanced", "final"):
         raise ValueError("unknown agent mode")
     if llm_fn is None:
-        llm_fn = lambda q, e: chat_with_ollama(q, e, enhanced=(mode == "enhanced"))
-    if mode == "enhanced":
+        llm_fn = (lambda q, e: chat_with_ollama(q, e, enhanced=True, final=True)) if mode == "final" else (lambda q, e: chat_with_ollama(q, e, enhanced=(mode == "enhanced")))
+    raw = None
+    fast = False
+    if mode == "final":
+        if scope_block(question):
+            trace.append({"step":"Scope Guard","detail":"平台操作不屬收錄規章範圍"})
+            return {"status":"no_result","answer":"目前文件未涵蓋平台操作資訊，請查閱校方官方說明。","sources":[],"trace":trace}
+        trace.append({"step":"Tool Call","tool":"raw_search","input":{"query":question,"top_k":3,"threshold":0.5}})
+        raw = raw_search(question, search_fn=search_fn)
+        trace.append({"step":"Original Retrieval","status":raw.get("status"),"query_keywords":raw.get("query_keywords",[]),"results":[{"document":x["document"],"article":x["article"],"score":x["score"]} for x in raw.get("results",[])]})
+        if raw.get("status") == "error":
+            return {"status":"tool_error","answer":"文件搜尋工具發生錯誤，無法完成查詢。","detail":raw.get("reason"),"sources":[],"trace":trace}
+        fast = can_skip_analysis(question, raw)
+        trace.append({"step":"Routing","detail":"direct" if fast else "query_understanding"})
+    if mode == "enhanced" or (mode == "final" and not fast):
         trace.append({"step": "Agent Decision", "detail": "呼叫 Ollama 分析查詢意圖"})
         try:
             analysis = validate_analysis(query_fn(question))
@@ -35,15 +50,30 @@ def run_agent(question: str, *, search_fn=search_documents, llm_fn=None, mode="b
                     "sources": [], "trace": trace}
         search_input = {"query": analysis["rewritten_query"], "top_k": 3, "threshold": 0.5,
                         "keywords": analysis["keywords"]}
+        if mode == "final":
+            search_input["keywords"] = sanitize_expansion(raw, search_input["keywords"])
     else:
         search_input = {"query": question, "top_k": 3, "threshold": 0.5}
-    trace.append({"step": "Agent Decision", "detail": "輸入有效，呼叫 Document Search Tool"})
-    trace.append({"step": "Tool Call", "tool": "search_documents", "input": search_input})
-    search = search_fn(**search_input)
+    if mode == "final" and fast:
+        trace.append({"step":"Agent Decision","detail":"沿用原始檢索，不再呼叫查詢理解或第二次搜尋"})
+    else:
+        trace.append({"step":"Agent Decision","detail":"呼叫 Document Search Tool"})
+        trace.append({"step":"Tool Call","tool":"search_documents","input":search_input})
+    if mode == "final":
+        if fast:
+            search = fuse(raw, {})
+        else:
+            expansion = search_fn(**search_input) if search_input["keywords"] else {"status":"no_result","results":[]}
+            if expansion.get("status") == "error":
+                search = expansion
+            else:
+                search = fuse(raw, expansion)
+    else:
+        search = search_fn(**search_input)
     trace.append({"step": "Observation", "status": search.get("status"),
                   "query_keywords": search.get("query_keywords", []),
                   "results": [
-                      {"id": f"E{i}", "document": item["document"], "article": item["article"], "score": item["score"]}
+                      {"id": f"E{i}", "document": item["document"], "article": item["article"], "score": item["score"], **({"branch":item["retrieval_branch"]} if "retrieval_branch" in item else {})}
                       for i, item in enumerate(search.get("results", []), start=1)
                   ]})
 
@@ -69,7 +99,7 @@ def run_agent(question: str, *, search_fn=search_documents, llm_fn=None, mode="b
         return {"status": "llm_response_error", "answer": "LLM 回傳格式異常，無法產生可信的回答。",
                 "detail": str(exc), "sources": [], "trace": trace}
 
-    if mode == "enhanced" and "coverage" in result:
+    if mode in ("enhanced","final") and "coverage" in result:
         trace.append({"step": "Evidence Sufficiency", "coverage": result["coverage"]})
     valid_ids = {f"E{i}": item for i, item in enumerate(evidence, start=1)}
     selected = list(dict.fromkeys(result.get("evidence_ids", [])))
@@ -83,8 +113,14 @@ def run_agent(question: str, *, search_fn=search_documents, llm_fn=None, mode="b
         return {"status": "invalid_evidence_ids", "answer": "回答未能對應有效來源，無法確認答案。",
                 "sources": [], "trace": trace}
 
+    if mode == "final":
+        reason = validate_final_evidence(result, valid_ids)
+        if reason:
+            trace.append({"step":"Evidence Guard","detail":reason})
+            return {"status":"insufficient_evidence","answer":"目前無法驗證回答與原文證據的對應，請核對原始規章。","sources":[],"trace":trace}
     sources = [{"id": identifier, **{k: valid_ids[identifier][k] for k in
         ("document", "article", "page", "version", "source_pdf", "score")}} for identifier in selected]
     trace.append({"step": "Final Decision", "detail": "已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）"})
     return {"status": "answered", "answer": result["answer"], "sources": sources,
+            **({"evidence_quotes":result["evidence_quotes"]} if mode=="final" else {}),
             "trace": trace, "disclaimer": "本回答僅依收錄文件，非校方正式解釋；各文件現行效力尚未確認。"}

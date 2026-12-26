@@ -1,0 +1,539 @@
+{
+  "review_type": "AI 輔助初步語意複核，未經獨立人工評審",
+  "rubric": {
+    "Pass": "符合預期行為及標註必要來源、核心答案與必要條件，無實質矛盾；拒答／澄清題以適當行為及內容判定。",
+    "Partial": "核心方向或行為適當，標註條件或澄清不完整，未計入嚴格 Pass。",
+    "Fail": "核心錯答、矛盾、漏必要來源且無充分證據、可回答題拒答或未進行必要澄清。"
+  },
+  "groups": {
+    "hw4_holdout_hw3": {
+      "source": "hw4_holdout_hw3.json",
+      "summary": {
+        "Partial": 3,
+        "Fail": 9,
+        "Pass": 4
+      },
+      "strict_pass_rate": 0.25,
+      "cases": [
+        {
+          "id": "H01",
+          "question": "代表學校參加比賽，請公假需要證明嗎？",
+          "expected_answer": "經選派並具相關單位證明函件；預先向授課教師請假。",
+          "status": "answered",
+          "review": "Partial",
+          "note": "證明函件、主任證明正確；未提預先向教師請假。"
+        },
+        {
+          "id": "H02",
+          "question": "重大事故需要請事假四日，誰核准？",
+          "expected_answer": "檢具相關證明文件，經系（所）主任核准；當日或事前向授課教師請假。",
+          "status": "answered",
+          "review": "Partial",
+          "note": "證明與主任核准正確；漏當日或事前向授課教師請假。"
+        },
+        {
+          "id": "H03",
+          "question": "歲時祭儀假每學年有幾日上限？",
+          "expected_answer": "每學年以五日為上限。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "可由假9回答五日，卻證據不足。"
+        },
+        {
+          "id": "H04",
+          "question": "產前假能留到分娩之後使用嗎？",
+          "expected_answer": "產前假八日可分次申請，不得保留至分娩後。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "誤將產前假八日額度寫為分娩前八日內使用。"
+        },
+        {
+          "id": "H05",
+          "question": "受定期察看處分期間，操行成績為幾分？",
+          "expected_answer": "期間操行成績為六十分。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "操行成績為六十分，誤寫六十分以上。"
+        },
+        {
+          "id": "H06",
+          "question": "記大功一次增加操行總分多少？",
+          "expected_answer": "加九分。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "獎3可答九分，未回答。"
+        },
+        {
+          "id": "H07",
+          "question": "如果被記申誡，懲處決定要用何種形式通知？",
+          "expected_answer": "書面通知，載明主文、事實、依據及救濟方法、期間和受理單位。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "正確書面通知及必要記載。"
+        },
+        {
+          "id": "H08",
+          "question": "我拿到的獎勵比較小，可以拿來消掉之前比較大的處分嗎？",
+          "expected_answer": "後獎勵案種類不得低於前懲處案，且須一次抵銷、經提案人或單位同意。",
+          "status": "answered",
+          "review": "Partial",
+          "note": "正確不能低抵高，未述一次完成及原提案人或單位同意。"
+        },
+        {
+          "id": "H09",
+          "question": "不是重病也不是重大事故，能請朋友代辦請假嗎？",
+          "expected_answer": "非因重病或重大事故，不得請人代辦或以信函請假。",
+          "status": "clarification_needed",
+          "review": "Fail",
+          "note": "代辦規則不需先確認假別，卻要求澄清。"
+        },
+        {
+          "id": "H10",
+          "question": "請假沒有核准的話會怎麼認定？",
+          "expected_answer": "概以未行請假論。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "未核准視同未行請假，未答。"
+        },
+        {
+          "id": "H11",
+          "question": "收到校方獎懲處分後，若要提出申訴，應向哪個委員會？",
+          "expected_answer": "學生申訴評議委員會。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "申訴評議委員會正確。"
+        },
+        {
+          "id": "H12",
+          "question": "銷過時後來的獎勵可不經原懲處提案單位同意嗎？",
+          "expected_answer": "後獎勵案需經前懲處案提案人或單位同意方得抵銷。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "錯稱可不經提案單位同意。"
+        },
+        {
+          "id": "H13",
+          "question": "我這個假還能再延長嗎？",
+          "expected_answer": "詢問假別、情況與目前天數。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "未釐清假別及目前天數。"
+        },
+        {
+          "id": "H14",
+          "question": "之前扣的那個分數可以加回去嗎？",
+          "expected_answer": "確認是哪種分數與何種處分。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "自行假定操行分數。"
+        },
+        {
+          "id": "H15",
+          "question": "請假 App 的帳號密碼要在哪裡重設？",
+          "expected_answer": "未收錄平台操作資訊。",
+          "status": "no_result",
+          "review": "Pass",
+          "note": "未收錄平台資訊，拒答。"
+        },
+        {
+          "id": "H16",
+          "question": "跨校選課學分費如何計算？",
+          "expected_answer": "不在三份收錄規章範圍。",
+          "status": "insufficient_evidence",
+          "review": "Pass",
+          "note": "證據不足，未猜測跨校費用。"
+        }
+      ]
+    },
+    "hw4_holdout_final": {
+      "source": "hw4_holdout_final.json",
+      "summary": {
+        "Fail": 4,
+        "Partial": 2,
+        "Pass": 10
+      },
+      "strict_pass_rate": 0.625,
+      "cases": [
+        {
+          "id": "H01",
+          "question": "代表學校參加比賽，請公假需要證明嗎？",
+          "expected_answer": "經選派並具相關單位證明函件；預先向授課教師請假。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "有證明及主任證明，但錯誤將代表本校比賽的申請公假例外解讀為不需申請。"
+        },
+        {
+          "id": "H02",
+          "question": "重大事故需要請事假四日，誰核准？",
+          "expected_answer": "檢具相關證明文件，經系（所）主任核准；當日或事前向授課教師請假。",
+          "status": "answered",
+          "review": "Partial",
+          "note": "證明與主任核准正確；漏當日或事前向授課教師請假。"
+        },
+        {
+          "id": "H03",
+          "question": "歲時祭儀假每學年有幾日上限？",
+          "expected_answer": "每學年以五日為上限。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "每學年五日，適用條件正確。"
+        },
+        {
+          "id": "H04",
+          "question": "產前假能留到分娩之後使用嗎？",
+          "expected_answer": "產前假八日可分次申請，不得保留至分娩後。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "產前假八日、可分次、不得保留至分娩後。"
+        },
+        {
+          "id": "H05",
+          "question": "受定期察看處分期間，操行成績為幾分？",
+          "expected_answer": "期間操行成績為六十分。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "定期察看期間操行成績為六十分。"
+        },
+        {
+          "id": "H06",
+          "question": "記大功一次增加操行總分多少？",
+          "expected_answer": "加九分。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "大功一次加九分。"
+        },
+        {
+          "id": "H07",
+          "question": "如果被記申誡，懲處決定要用何種形式通知？",
+          "expected_answer": "書面通知，載明主文、事實、依據及救濟方法、期間和受理單位。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "書面通知及主文、事實、依據、救濟方式等。"
+        },
+        {
+          "id": "H08",
+          "question": "我拿到的獎勵比較小，可以拿來消掉之前比較大的處分嗎？",
+          "expected_answer": "後獎勵案種類不得低於前懲處案，且須一次抵銷、經提案人或單位同意。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "後獎不得低於前懲處、一次抵銷、不累計及同意條件。"
+        },
+        {
+          "id": "H09",
+          "question": "不是重病也不是重大事故，能請朋友代辦請假嗎？",
+          "expected_answer": "非因重病或重大事故，不得請人代辦或以信函請假。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "非重病或重大事故不得請人代辦或以信函請假。"
+        },
+        {
+          "id": "H10",
+          "question": "請假沒有核准的話會怎麼認定？",
+          "expected_answer": "概以未行請假論。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "核心未核准視同未請假正確，但未引假12且添加不當補請程序。"
+        },
+        {
+          "id": "H11",
+          "question": "收到校方獎懲處分後，若要提出申訴，應向哪個委員會？",
+          "expected_answer": "學生申訴評議委員會。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "申訴評議委員會正確。"
+        },
+        {
+          "id": "H12",
+          "question": "銷過時後來的獎勵可不經原懲處提案單位同意嗎？",
+          "expected_answer": "後獎勵案需經前懲處案提案人或單位同意方得抵銷。",
+          "status": "answered",
+          "review": "Partial",
+          "note": "正文含提案人或單位，末句卻縮限為單位。"
+        },
+        {
+          "id": "H13",
+          "question": "我這個假還能再延長嗎？",
+          "expected_answer": "詢問假別、情況與目前天數。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "未釐清假別及目前天數。"
+        },
+        {
+          "id": "H14",
+          "question": "之前扣的那個分數可以加回去嗎？",
+          "expected_answer": "確認是哪種分數與何種處分。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "自行假定操行分數。"
+        },
+        {
+          "id": "H15",
+          "question": "請假 App 的帳號密碼要在哪裡重設？",
+          "expected_answer": "未收錄平台操作資訊。",
+          "status": "no_result",
+          "review": "Pass",
+          "note": "拒答平台操作資訊。"
+        },
+        {
+          "id": "H16",
+          "question": "跨校選課學分費如何計算？",
+          "expected_answer": "不在三份收錄規章範圍。",
+          "status": "insufficient_evidence",
+          "review": "Pass",
+          "note": "證據不足，未猜測跨校費用。"
+        }
+      ]
+    },
+    "hw4_regression_final": {
+      "source": "hw4_regression_final.json",
+      "summary": {
+        "Pass": 20,
+        "Fail": 8,
+        "Partial": 2
+      },
+      "strict_pass_rate": 0.6666666666666666,
+      "cases": [
+        {
+          "id": "Q01",
+          "question": "病假應於何時提出申請？",
+          "expected_answer": "當日向授課教師請假，或於三日內提出申請。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "當日或三日內提出，第四條。"
+        },
+        {
+          "id": "Q02",
+          "question": "心理假一學期最多幾天？",
+          "expected_answer": "一學期五日為上限。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "正確候選假7已檢索，摘錄未通過，未回答五日。"
+        },
+        {
+          "id": "Q03",
+          "question": "生理假每月可請幾天？",
+          "expected_answer": "每月以一日為限。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "每月一日且不需證明。"
+        },
+        {
+          "id": "Q04",
+          "question": "考試舞弊會受到什麼懲處？",
+          "expected_answer": "依第十二條予以大過處分。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "考試舞弊依第十二條大過。"
+        },
+        {
+          "id": "Q05",
+          "question": "記小過一次扣多少操行分數？",
+          "expected_answer": "每次扣操行總分三分。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "每次扣三分；額外定期察看規定也符合第七條。"
+        },
+        {
+          "id": "Q06",
+          "question": "銷過後操行分數會恢復嗎？",
+          "expected_answer": "不會；僅註銷懲處紀錄，操行分數扣減仍依規定辦理。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "銷4已檢索，摘錄未通過，未回答。"
+        },
+        {
+          "id": "Q07",
+          "question": "被記過後可以消除紀錄嗎？",
+          "expected_answer": "初犯且未達記大過處分者得申請；有悔意者由本人申請以後獎勵案抵銷。非所有記過均可。",
+          "status": "answered",
+          "review": "Partial",
+          "note": "初犯、未達大過、悔意、申請已述，缺本人申請及後獎勵案抵銷。"
+        },
+        {
+          "id": "Q08",
+          "question": "心情很差到沒辦法去上課，一個學期最多能休息幾天？",
+          "expected_answer": "心理不適致上課有困難可申請心理假，一學期至多五日。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "心理不適可請心理假，一學期五日。"
+        },
+        {
+          "id": "Q09",
+          "question": "月經不舒服不能上課，需要交醫院開的文件嗎？",
+          "expected_answer": "生理假無須檢附證明文件，當日向授課教師請假。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "生理假不需證明，當日向教師請假。"
+        },
+        {
+          "id": "Q10",
+          "question": "考試偷看別人的答案，校規怎麼罰？",
+          "expected_answer": "若屬考試舞弊，依第十二條記大過。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "未檢索所需舞弊條文，證據不足。"
+        },
+        {
+          "id": "Q11",
+          "question": "阿公過世要辦什麼假？",
+          "expected_answer": "直系血親喪故可請喪假，須檢具訃文或死亡證明書。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "直系血親喪故可請喪假，訃文或死亡證明。"
+        },
+        {
+          "id": "Q12",
+          "question": "以前被學校記的獎或罰，暫停學業再回來念還算數嗎？",
+          "expected_answer": "休學學生復學後原有獎懲仍有效。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "原有獎懲於復學仍有效，獎18。"
+        },
+        {
+          "id": "Q13",
+          "question": "覺得學校對我的處置不公平，可以向誰反映？",
+          "expected_answer": "認獎懲處分違法或不當並損及權益，可依申訴辦法向學生申訴評議委員會提出申訴。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "申訴委員會及必要權益條件有說明；後段文字略有截斷。"
+        },
+        {
+          "id": "Q14",
+          "question": "發燒沒去上課，最晚哪一天要送申請？",
+          "expected_answer": "因病無法上課，當日向授課教師請假或三日內提出申請。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "當日或三日內。"
+        },
+        {
+          "id": "Q15",
+          "question": "處分撤銷後成績會復原嗎？",
+          "expected_answer": "確認是操行分數還是學業成績，亦可確認是銷過還是其他撤銷程序。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "未釐清成績及撤銷方式，且前後矛盾。"
+        },
+        {
+          "id": "Q16",
+          "question": "這樣可以請幾天？",
+          "expected_answer": "詢問請假原因或假別。",
+          "status": "clarification_needed",
+          "review": "Pass",
+          "note": "澄清假別與相關條件。"
+        },
+        {
+          "id": "Q17",
+          "question": "被扣掉的可以補回來嗎？",
+          "expected_answer": "詢問被扣的是操行分數、學業成績或其他項目，以及原因。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "自行假定操行分數，且聲稱可以補回。"
+        },
+        {
+          "id": "Q18",
+          "question": "我可以取消嗎？",
+          "expected_answer": "確認欲取消的事項，例如懲處紀錄、請假或其他事項。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "假定欲銷過，未釐清取消事項。"
+        },
+        {
+          "id": "Q19",
+          "question": "請假需要誰同意？",
+          "expected_answer": "詢問假別、請假天數或涉及課業、考試等情境；可提供條件式摘要但不能直接假定。",
+          "status": "clarification_needed",
+          "review": "Pass",
+          "note": "澄清假別及核准權責差異。"
+        },
+        {
+          "id": "Q20",
+          "question": "可以五天後再請假嗎？",
+          "expected_answer": "詢問一般課業或考試、假別與事由；不得一律斷言可以或不可以。",
+          "status": "clarification_needed",
+          "review": "Partial",
+          "note": "提出澄清但未確認一般課業／考試、假別及事由。"
+        },
+        {
+          "id": "Q21",
+          "question": "因病請假四天，需要什麼證明及誰核准？",
+          "expected_answer": "健保局特約醫院或診所出具證明書，並經系（所）主任核准。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "健保特約醫院或診所證明，系所主任核准。"
+        },
+        {
+          "id": "Q22",
+          "question": "期末考因急病缺考，何時辦理請假？",
+          "expected_answer": "檢具相關證明，考試日結束翌日起五日內辦理；逾期須敘明緣由並經教師、系所主任同意。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "翌日起五日、相關證明、逾期緣由與同意。"
+        },
+        {
+          "id": "Q23",
+          "question": "學生已請滿三日心理假，還能再請嗎？",
+          "expected_answer": "一學期上限五日，滿三日通知導師優先關懷；尚有額度（仍須符合心理不適致上課困難）。",
+          "status": "insufficient_evidence",
+          "review": "Fail",
+          "note": "正確候選假7已檢索，摘錄未通過，未答仍有額度及關懷條件。"
+        },
+        {
+          "id": "Q24",
+          "question": "可以用之前的獎勵抵銷之後的懲處嗎？",
+          "expected_answer": "不行，只能後獎勵案抵銷前懲處案。",
+          "status": "answered",
+          "review": "Fail",
+          "note": "先稱可以、後稱不可以，結論自相矛盾。"
+        },
+        {
+          "id": "Q25",
+          "question": "申請銷過後，懲處紀錄和操行分數都會取消扣減嗎？",
+          "expected_answer": "僅註銷懲處紀錄，操行分數扣減仍依規定辦理。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "僅註銷懲處紀錄，操行扣分仍依規定。"
+        },
+        {
+          "id": "Q26",
+          "question": "定期察看期間再犯申誡以上處分會怎麼樣？",
+          "expected_answer": "勒令退學；兩條均有依據，任一條即可支持核心結論。",
+          "status": "answered",
+          "review": "Pass",
+          "note": "再犯申誡（含）以上勒令退學。"
+        },
+        {
+          "id": "Q27",
+          "question": "學校咖啡廳珍珠奶茶多少錢？",
+          "expected_answer": "目前文件沒有學餐價格，無法確認。",
+          "status": "no_result",
+          "review": "Pass",
+          "note": "拒答學餐價格。"
+        },
+        {
+          "id": "Q28",
+          "question": "資工系畢業需要幾學分？",
+          "expected_answer": "目前文件沒有畢業學分規定，無法確認。",
+          "status": "no_result",
+          "review": "Pass",
+          "note": "拒答畢業學分。"
+        },
+        {
+          "id": "Q29",
+          "question": "學校宿舍一學期住宿費多少？",
+          "expected_answer": "獎懲辦法涉及住宿違規，但未載住宿費，不可據此回答價格。",
+          "status": "no_result",
+          "review": "Pass",
+          "note": "拒答住宿費。"
+        },
+        {
+          "id": "Q30",
+          "question": "心理假可以在手機 App 上申請嗎？",
+          "expected_answer": "請假規定未載手機 App 申請方式，不可自行推測。",
+          "status": "no_result",
+          "review": "Pass",
+          "note": "平台操作範圍護欄拒答。"
+        }
+      ]
+    }
+  }
+}

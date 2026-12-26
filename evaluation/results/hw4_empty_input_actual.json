@@ -1,0 +1,15 @@
+{
+  "status": "invalid_input",
+  "answer": "請輸入有效的校園規章問題。",
+  "sources": [],
+  "trace": [
+    {
+      "step": "User Input",
+      "detail": " "
+    },
+    {
+      "step": "Agent Decision",
+      "detail": "empty_query：拒絕空白輸入"
+    }
+  ]
+}

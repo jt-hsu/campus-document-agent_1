@@ -1,0 +1,15 @@
+{
+  "status": "no_result",
+  "answer": "目前文件未涵蓋平台操作資訊，請查閱校方官方說明。",
+  "sources": [],
+  "trace": [
+    {
+      "step": "User Input",
+      "detail": "心理假可以在手機 App 上申請嗎？"
+    },
+    {
+      "step": "Scope Guard",
+      "detail": "平台操作不屬收錄規章範圍"
+    }
+  ]
+}

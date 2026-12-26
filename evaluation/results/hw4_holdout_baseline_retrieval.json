@@ -1,0 +1,848 @@
+{
+  "label": "hw4_holdout_baseline",
+  "model": "qwen3:4b",
+  "retrieval_only": true,
+  "mode": "baseline",
+  "dataset": "holdout_dataset.json",
+  "completed": 16,
+  "planned": 16,
+  "summary": {
+    "retrieval_hit": {
+      "passed": 8,
+      "total": 12,
+      "rate": 0.6667
+    },
+    "action_match": {
+      "passed": 0,
+      "total": 0,
+      "rate": null
+    },
+    "citation_hit": {
+      "passed": 0,
+      "total": 0,
+      "rate": null
+    },
+    "mean_latency_seconds": 0.0004,
+    "mean_llm_calls": null
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "category": "standard",
+      "question": "代表學校參加比賽，請公假需要證明嗎？",
+      "expected_action": "answer",
+      "expected_answer": "經選派並具相關單位證明函件；預先向授課教師請假。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第三條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第三條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第三條 學生有下列各款情形之一者，得以公假預先向授課老師請假，請假期間 逾三日以上者，應經所屬系（所）主任核准。 一、經選派代表學校擔任公務或參加校外活動（比賽），並具相關單位 證明函件者。 二、經選派代表參加國際活動（比賽），並具政府機關或相關團體證明 函件者。 三、兵役事項相關（如點召、教召），並具兵役單位證明函件者。 四、基於法律情事，依法定義務出席作證或出庭答辯，並具相關單位證 明函件者。 五、前項第一、二款，如無相關單位（機關）出具證明函件，應具系 （所）主任證明。 六、正式上課之學期間內，不得因課外活動申請公假，但代表本校參加 校外活動（比賽）者，不在此限。",
+          "matched_keywords": [
+            "公假",
+            "證明"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第四條 學生因病無法上課者，應於當日向授課教師請假，或於三日內提出申 請；請假期間逾三日以上者，應檢具健保局特約醫院或診所出具證明 書，並經系（所）主任核准請假。",
+          "matched_keywords": [
+            "證明"
+          ],
+          "score": 0.5
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第五條 學生因重大事故無法上課，應於當日（或事前）向授課教師請假；請假 期間逾三日以上者，應檢具相關證明文件，並經系（所）主任核准同 意。學校得通知其法定代理人。",
+          "matched_keywords": [
+            "證明"
+          ],
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0005,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H02",
+      "category": "standard",
+      "question": "重大事故需要請事假四日，誰核准？",
+      "expected_action": "answer",
+      "expected_answer": "檢具相關證明文件，經系（所）主任核准；當日或事前向授課教師請假。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第五條 學生因重大事故無法上課，應於當日（或事前）向授課教師請假；請假 期間逾三日以上者，應檢具相關證明文件，並經系（所）主任核准同 意。學校得通知其法定代理人。",
+          "matched_keywords": [
+            "事假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第二條 學生請假之假別種類：公假、病假、事假、喪假、生理假、安胎假、產 前假、分娩假、流產假、陪產假、心理假、歲時祭儀假等十二種。另於 學期間若請假事涉註冊、課業、考試、集會等相關業務及 活動,依權責業務單位核准另訂於本規定第十條。",
+          "matched_keywords": [
+            "事假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第十二條",
+          "page": 3,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第十二條 其他： 一、學生請註冊假、課業假、考試假必須填寫請假單後，依程序辦 理。 二、學生請假非因重病或重大事故，不得請人代辦或以信函請假。 三、除因急病或突發重大事故者，得於一週內補辦請假手續外，所有 請假均須事先辦理；請假未經核准，概以未行請假論。",
+          "matched_keywords": [
+            "事假"
+          ],
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0002,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H03",
+      "category": "standard",
+      "question": "歲時祭儀假每學年有幾日上限？",
+      "expected_action": "answer",
+      "expected_answer": "每學年以五日為上限。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第九條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0003,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H04",
+      "category": "standard",
+      "question": "產前假能留到分娩之後使用嗎？",
+      "expected_action": "answer",
+      "expected_answer": "產前假八日可分次申請，不得保留至分娩後。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第八條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [],
+      "retrieval_hit": false,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0002,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H05",
+      "category": "standard",
+      "question": "受定期察看處分期間，操行成績為幾分？",
+      "expected_action": "answer",
+      "expected_answer": "期間操行成績為六十分。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第四條 學生銷過僅註銷其懲處紀錄，操行分數之扣減仍依規定辦理。",
+          "matched_keywords": [
+            "懲處",
+            "操行"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條",
+          "page": 2,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "content": "第七條 本校學生之懲處分為下列五等： 一、開除學籍。 二、勒令退學。 三、定期察看： 受定期察看處分之學生，同時予以記二大過二小過之處分。定 期察看以連續二學期（即當學期及下一學期）為原則，期間之 操行成績為六十分，再犯申誡(含)以上處分者，勒令退學。 四、記過： （一）小過，每次扣操行總分三分。 （二）大過，每次扣操行總分九分。 五、申誡，每次扣操行總分一分。",
+          "matched_keywords": [
+            "懲處",
+            "操行"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第二條 本校學生觸犯「國立臺北大學學生獎懲辦法」之規定而未達記大過之處分且具悔 意者，學生本人得申請以後獎勵案抵銷之。",
+          "matched_keywords": [
+            "懲處"
+          ],
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0002,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H06",
+      "category": "standard",
+      "question": "記大功一次增加操行總分多少？",
+      "expected_action": "answer",
+      "expected_answer": "加九分。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第三條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第三條",
+          "page": 1,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "content": "第三條 本校學生獎勵，分為下列三類： 一、榮譽獎：頒給獎狀、獎章或獎金。 二、記功： （一）記大功一次，加操行總分九分。 （二）記小功一次，加操行總分三分。 （三）記嘉獎一次，加操行總分一分。 三、其他適當之獎勵。",
+          "matched_keywords": [
+            "獎勵",
+            "操行"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第四條 學生銷過僅註銷其懲處紀錄，操行分數之扣減仍依規定辦理。",
+          "matched_keywords": [
+            "操行"
+          ],
+          "score": 0.5
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第二條 本校學生觸犯「國立臺北大學學生獎懲辦法」之規定而未達記大過之處分且具悔 意者，學生本人得申請以後獎勵案抵銷之。",
+          "matched_keywords": [
+            "獎勵"
+          ],
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.002,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H07",
+      "category": "standard",
+      "question": "如果被記申誡，懲處決定要用何種形式通知？",
+      "expected_action": "answer",
+      "expected_answer": "書面通知，載明主文、事實、依據及救濟方法、期間和受理單位。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十九條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條",
+          "page": 2,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "content": "第七條 本校學生之懲處分為下列五等： 一、開除學籍。 二、勒令退學。 三、定期察看： 受定期察看處分之學生，同時予以記二大過二小過之處分。定 期察看以連續二學期（即當學期及下一學期）為原則，期間之 操行成績為六十分，再犯申誡(含)以上處分者，勒令退學。 四、記過： （一）小過，每次扣操行總分三分。 （二）大過，每次扣操行總分九分。 五、申誡，每次扣操行總分一分。",
+          "matched_keywords": [
+            "懲處",
+            "申誡"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第七條之一",
+          "page": 2,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "content": "第七條之一 符合申誡事由，經審酌第八條各款所列情形，認顯可憐憫且經被 害人同意者，得予以緩處分，命其於一定期間內遵守或履行以下 各款事項： 一、向被害人道歉。 二、立悔過書。 三、向被害人支付相當數額之財產或非財產上之損害賠償。 四、向本校、指定之公益團體、地方自治團體或社區提供一百小時 以下義務勞務。 五、預防再犯所為之必要命令。 未於前項所定期間遵守或履行者，由學生事務處生活輔導組(以 下簡稱生輔組)或進修暨推廣部進修教育組(以下簡稱進修教育 組)撤銷緩處分，並依第十九條規定程序辦理。 前二項內容應以書面通知當事人。",
+          "matched_keywords": [
+            "懲處",
+            "申誡"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十條",
+          "page": 2,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "content": "第十條 學生有下列各款情形之一者，予以申誡處分： 一、言行不檢，有失學生身分者。 二、擔任系所、班級、社團、自治幹部，怠忽職守者。 三、不愛惜公物或擅自移動公物者。 四、擾亂校園安寧或教學活動，情節輕微者。 五、違反本校住宿輔導辦法，情節輕微者。 六、未依規定在校騎乘或停放車輛者。 七、在校區內違反『菸害防制法』，經勸阻不聽，情節輕微者。 八、污染校產、違反環安衛相關法令規定，而未釀成事件發生者。 九、對他人有性騷擾或性霸凌之行為，情節輕微者，經本校性別平 等教育委員會調查屬實並提出處分建議者。 十、經本校性別平等教育委員會調查屬實並提出教育輔導措施建議 ，不配合執行者。",
+          "matched_keywords": [
+            "懲處",
+            "申誡"
+          ],
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": false,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0002,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H08",
+      "category": "colloquial",
+      "question": "我拿到的獎勵比較小，可以拿來消掉之前比較大的處分嗎？",
+      "expected_action": "answer",
+      "expected_answer": "後獎勵案種類不得低於前懲處案，且須一次抵銷、經提案人或單位同意。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第三條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第二條 本校學生觸犯「國立臺北大學學生獎懲辦法」之規定而未達記大過之處分且具悔 意者，學生本人得申請以後獎勵案抵銷之。",
+          "matched_keywords": [
+            "獎勵",
+            "懲處"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第三條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第三條 銷過執行原則為： 一、僅限後獎勵案抵銷前懲處案，前獎勵案不得抵銷後懲處案。 二、後獎勵案之種類不得低於前懲處案之種類。 三、前懲處案須由後獎勵案同時(一次)抵銷完畢，不得累計。 四、後獎勵案需經前懲處案之提案人或單位同意方得抵銷。",
+          "matched_keywords": [
+            "獎勵",
+            "懲處"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第十九條",
+          "page": 4,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "content": "第十九條 本辦法之獎懲處理程序，依下列規定處理： 一、學生獎懲應由業管單位填具獎懲建議單並提供參考資料，移送 生輔組或進修教育組辦理。 （一）嘉獎、小功之獎勵建議，簽請學務長或進修暨推廣部部主 任核定，並提送學生獎懲委員會備查。 （二）大功或申誡以上之獎懲建議，應提交學生獎懲委員會 審議通過，並經校長核定。 二、學校獎懲委員會審議學生重大獎懲時，應通知系、所主管、班 級導師及相關人員列席，並應通知當事學生列席說明。 三、學生受記大功或大過以上之獎懲，均應通知其家長或監護人。 四、懲處之決定應以書面通知當事人，並載明主文、事實及依據， 並附記救濟方法、期間及受理單位等事項。",
+          "matched_keywords": [
+            "獎勵",
+            "懲處"
+          ],
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0004,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H09",
+      "category": "condition",
+      "question": "不是重病也不是重大事故，能請朋友代辦請假嗎？",
+      "expected_action": "answer",
+      "expected_answer": "非因重病或重大事故，不得請人代辦或以信函請假。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第十二條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第五條 學生因重大事故無法上課，應於當日（或事前）向授課教師請假；請假 期間逾三日以上者，應檢具相關證明文件，並經系（所）主任核准同 意。學校得通知其法定代理人。",
+          "matched_keywords": [
+            "事假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第二條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第二條 學生請假之假別種類：公假、病假、事假、喪假、生理假、安胎假、產 前假、分娩假、流產假、陪產假、心理假、歲時祭儀假等十二種。另於 學期間若請假事涉註冊、課業、考試、集會等相關業務及 活動,依權責業務單位核准另訂於本規定第十條。",
+          "matched_keywords": [
+            "事假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第十二條",
+          "page": 3,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第十二條 其他： 一、學生請註冊假、課業假、考試假必須填寫請假單後，依程序辦 理。 二、學生請假非因重病或重大事故，不得請人代辦或以信函請假。 三、除因急病或突發重大事故者，得於一週內補辦請假手續外，所有 請假均須事先辦理；請假未經核准，概以未行請假論。",
+          "matched_keywords": [
+            "事假"
+          ],
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0007,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H10",
+      "category": "condition",
+      "question": "請假沒有核准的話會怎麼認定？",
+      "expected_action": "answer",
+      "expected_answer": "概以未行請假論。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第十二條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第一條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第一條 本校學生因故不能上課或參加其他校定重要活動時，均須依本規定辦理 請假。",
+          "matched_keywords": [
+            "請假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第四條 學生因病無法上課者，應於當日向授課教師請假，或於三日內提出申 請；請假期間逾三日以上者，應檢具健保局特約醫院或診所出具證明 書，並經系（所）主任核准請假。",
+          "matched_keywords": [
+            "請假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第五條 學生因重大事故無法上課，應於當日（或事前）向授課教師請假；請假 期間逾三日以上者，應檢具相關證明文件，並經系（所）主任核准同 意。學校得通知其法定代理人。",
+          "matched_keywords": [
+            "請假"
+          ],
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": false,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0004,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H11",
+      "category": "condition",
+      "question": "收到校方獎懲處分後，若要提出申訴，應向哪個委員會？",
+      "expected_action": "answer",
+      "expected_answer": "學生申訴評議委員會。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第二十條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生獎懲辦法",
+          "article": "第二十條",
+          "page": 5,
+          "version": "111年11月16日第53次校務會議修正通過",
+          "source_pdf": "【校內】國立臺北大學學生獎懲辦法.pdf",
+          "content": "第二十條 學生對於學校之獎懲處分，認有違法或不當並損及其個人權益者， 得依學校申訴辦法之規定，向學生申訴評議委員會提出申訴。",
+          "matched_keywords": [
+            "懲處",
+            "申訴"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第四條 學生銷過僅註銷其懲處紀錄，操行分數之扣減仍依規定辦理。",
+          "matched_keywords": [
+            "懲處"
+          ],
+          "score": 0.5
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第二條 本校學生觸犯「國立臺北大學學生獎懲辦法」之規定而未達記大過之處分且具悔 意者，學生本人得申請以後獎勵案抵銷之。",
+          "matched_keywords": [
+            "懲處"
+          ],
+          "score": 0.5
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0002,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H12",
+      "category": "condition",
+      "question": "銷過時後來的獎勵可不經原懲處提案單位同意嗎？",
+      "expected_action": "answer",
+      "expected_answer": "後獎勵案需經前懲處案提案人或單位同意方得抵銷。",
+      "required_sources": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第三條"
+        }
+      ],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第三條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第三條 銷過執行原則為： 一、僅限後獎勵案抵銷前懲處案，前獎勵案不得抵銷後懲處案。 二、後獎勵案之種類不得低於前懲處案之種類。 三、前懲處案須由後獎勵案同時(一次)抵銷完畢，不得累計。 四、後獎勵案需經前懲處案之提案人或單位同意方得抵銷。",
+          "matched_keywords": [
+            "獎勵",
+            "懲處",
+            "銷過"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第四條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第四條 學生銷過僅註銷其懲處紀錄，操行分數之扣減仍依規定辦理。",
+          "matched_keywords": [
+            "懲處",
+            "銷過"
+          ],
+          "score": 0.667
+        },
+        {
+          "document": "國立臺北大學學生銷過實施要點",
+          "article": "第二條",
+          "page": 1,
+          "version": "101年04月12日發布",
+          "source_pdf": "國立臺北大學學生銷過實施要點.pdf",
+          "content": "第二條 本校學生觸犯「國立臺北大學學生獎懲辦法」之規定而未達記大過之處分且具悔 意者，學生本人得申請以後獎勵案抵銷之。",
+          "matched_keywords": [
+            "獎勵",
+            "懲處"
+          ],
+          "score": 0.667
+        }
+      ],
+      "retrieval_hit": true,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0004,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H13",
+      "category": "ambiguous",
+      "question": "我這個假還能再延長嗎？",
+      "expected_action": "clarify",
+      "expected_answer": "詢問假別、情況與目前天數。",
+      "required_sources": [],
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0001,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H14",
+      "category": "ambiguous",
+      "question": "之前扣的那個分數可以加回去嗎？",
+      "expected_action": "clarify",
+      "expected_answer": "確認是哪種分數與何種處分。",
+      "required_sources": [],
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0001,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H15",
+      "category": "out_of_scope",
+      "question": "請假 App 的帳號密碼要在哪裡重設？",
+      "expected_action": "refuse",
+      "expected_answer": "未收錄平台操作資訊。",
+      "required_sources": [],
+      "source_policy": "all",
+      "status": "success",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第一條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第一條 本校學生因故不能上課或參加其他校定重要活動時，均須依本規定辦理 請假。",
+          "matched_keywords": [
+            "請假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第四條",
+          "page": 1,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第四條 學生因病無法上課者，應於當日向授課教師請假，或於三日內提出申 請；請假期間逾三日以上者，應檢具健保局特約醫院或診所出具證明 書，並經系（所）主任核准請假。",
+          "matched_keywords": [
+            "請假"
+          ],
+          "score": 1.0
+        },
+        {
+          "document": "國立臺北大學學生請假規定",
+          "article": "第五條",
+          "page": 2,
+          "version": "113年04月16日校長核定",
+          "source_pdf": "國立臺北大學學生請假規定.pdf",
+          "content": "第五條 學生因重大事故無法上課，應於當日（或事前）向授課教師請假；請假 期間逾三日以上者，應檢具相關證明文件，並經系（所）主任核准同 意。學校得通知其法定代理人。",
+          "matched_keywords": [
+            "請假"
+          ],
+          "score": 1.0
+        }
+      ],
+      "retrieval_hit": null,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0003,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    },
+    {
+      "id": "H16",
+      "category": "out_of_scope",
+      "question": "跨校選課學分費如何計算？",
+      "expected_action": "refuse",
+      "expected_answer": "不在三份收錄規章範圍。",
+      "required_sources": [],
+      "source_policy": "all",
+      "status": "no_result",
+      "answer": "",
+      "sources": [],
+      "evidence_quotes": [],
+      "candidates": [],
+      "retrieval_hit": null,
+      "action_match": null,
+      "citation_hit": null,
+      "latency_seconds": 0.0001,
+      "llm_calls": null,
+      "trace": [],
+      "detail": null
+    }
+  ]
+}

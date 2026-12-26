@@ -1,0 +1,55 @@
+test_empty_bypasses_search (test_agent.AgentWorkflowTests.test_empty_bypasses_search) ... ok
+test_fabricated_source_blocked (test_agent.AgentWorkflowTests.test_fabricated_source_blocked) ... ok
+test_insufficient_evidence (test_agent.AgentWorkflowTests.test_insufficient_evidence) ... ok
+test_llm_bad_format (test_agent.AgentWorkflowTests.test_llm_bad_format) ... ok
+test_llm_unavailable (test_agent.AgentWorkflowTests.test_llm_unavailable) ... ok
+test_no_result_bypasses_llm (test_agent.AgentWorkflowTests.test_no_result_bypasses_llm) ... ok
+test_valid_evidence (test_agent.AgentWorkflowTests.test_valid_evidence) ... ok
+test_clarification (test_final.FinalTests.test_clarification) ... ok
+test_fast_path_not_for_ambiguous_exam (test_final.FinalTests.test_fast_path_not_for_ambiguous_exam) ... ok
+test_fast_route_calls_answer_only (test_final.FinalTests.test_fast_route_calls_answer_only) ... ok
+test_final_schema (test_final.FinalTests.test_final_schema) ... ok
+test_fuse_deduplicates_and_preserves_literal (test_final.FinalTests.test_fuse_deduplicates_and_preserves_literal) ... ok
+test_fusion_preserves_original_question (test_final.FinalTests.test_fusion_preserves_original_question) ... ok
+test_missing_quote (test_final.FinalTests.test_missing_quote) ... ok
+test_narrow_expansion (test_final.FinalTests.test_narrow_expansion) ... ok
+test_partial_refuses (test_final.FinalTests.test_partial_refuses) ... ok
+test_quote_for_each_id (test_final.FinalTests.test_quote_for_each_id) ... ok
+test_quote_not_in_source (test_final.FinalTests.test_quote_not_in_source) ... ok
+test_raw_error_stops_llm (test_final.FinalTests.test_raw_error_stops_llm) ... ok
+test_raw_sick_leave (test_final.FinalTests.test_raw_sick_leave) ... ok
+test_scope_guard (test_final.FinalTests.test_scope_guard) ... ok
+test_self_contradiction (test_final.FinalTests.test_self_contradiction) ... ok
+test_baseline_prompt_unchanged (test_query_understanding.EvidenceCoverageTests.test_baseline_prompt_unchanged) ... ok
+test_complete_evidence_supports (test_query_understanding.EvidenceCoverageTests.test_complete_evidence_supports) ... ok
+test_enhanced_agent_routes_to_coverage (test_query_understanding.EvidenceCoverageTests.test_enhanced_agent_routes_to_coverage) ... ok
+test_invalid_coverage (test_query_understanding.EvidenceCoverageTests.test_invalid_coverage) ... ok
+test_partial_evidence_refuses (test_query_understanding.EvidenceCoverageTests.test_partial_evidence_refuses) ... ok
+test_analysis_connection_error (test_query_understanding.QueryUnderstandingTests.test_analysis_connection_error) ... ok
+test_analysis_format_error (test_query_understanding.QueryUnderstandingTests.test_analysis_format_error) ... ok
+test_baseline_skips_analysis (test_query_understanding.QueryUnderstandingTests.test_baseline_skips_analysis) ... ok
+test_clarification_skips_search_and_answer (test_query_understanding.QueryUnderstandingTests.test_clarification_skips_search_and_answer) ... ok
+test_empty_skips_analysis (test_query_understanding.QueryUnderstandingTests.test_empty_skips_analysis) ... ok
+test_enhanced_invalid_citation_still_blocked (test_query_understanding.QueryUnderstandingTests.test_enhanced_invalid_citation_still_blocked) ... ok
+test_enhanced_retrieves_and_preserves_original (test_query_understanding.QueryUnderstandingTests.test_enhanced_retrieves_and_preserves_original) ... ok
+test_invalid_action_diagnostic (test_query_understanding.QueryUnderstandingTests.test_invalid_action_diagnostic) ... ok
+test_invalid_keyword (test_query_understanding.QueryUnderstandingTests.test_invalid_keyword) ... ok
+test_missing_clarification (test_query_understanding.QueryUnderstandingTests.test_missing_clarification) ... ok
+test_missing_keywords (test_query_understanding.QueryUnderstandingTests.test_missing_keywords) ... ok
+test_query_schema_passed_to_ollama (test_query_understanding.QueryUnderstandingTests.test_query_schema_passed_to_ollama) ... ok
+test_refusal_skips_search_and_answer (test_query_understanding.QueryUnderstandingTests.test_refusal_skips_search_and_answer) ... ok
+test_request_format_schema_and_baseline (test_query_understanding.QueryUnderstandingTests.test_request_format_schema_and_baseline) ... ok
+test_unknown_search_keyword (test_query_understanding.QueryUnderstandingTests.test_unknown_search_keyword) ... ok
+test_valid_analysis (test_query_understanding.QueryUnderstandingTests.test_valid_analysis) ... ok
+test_demerit_cancellation_rules (test_search.DocumentSearchTests.test_demerit_cancellation_rules) ... ok
+test_demerit_cancellation_score (test_search.DocumentSearchTests.test_demerit_cancellation_score) ... ok
+test_empty (test_search.DocumentSearchTests.test_empty) ... ok
+test_exam_cheating (test_search.DocumentSearchTests.test_exam_cheating) ... ok
+test_no_result (test_search.DocumentSearchTests.test_no_result) ... ok
+test_psychological_leave (test_search.DocumentSearchTests.test_psychological_leave) ... ok
+test_sick_leave (test_search.DocumentSearchTests.test_sick_leave) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.012s
+
+OK

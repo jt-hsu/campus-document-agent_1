@@ -1,0 +1,15 @@
+HW4 容器整合驗收 2026-12-26
+依使用者提供的 PowerShell 成功驗收紀錄整理；摘要僅包含成功驗收項目，非完整終端日誌或本環境重新執行。
+本機單元測試: Ran 50 tests in 0.033s / OK
+容器命令: podman run --rm campus-agent-hw4 python -m unittest discover -s tests -v
+容器結果: Ran 50 tests in 0.013s / OK
+Windows 本機模型: qwen3:4b。
+容器真實問答命令：
+podman run --rm campus-agent-hw4 python src/main.py "病假應於何時提出申請？" --mode final --trace
+
+[answered] 病假申請應於當日向授課教師請假，或於三日內提出申請。若請假期間逾三日以上，應檢具健保局特約醫院或診所出具證明書，並經系（所）主任核准請假。
+來源：國立臺北大學學生請假規定 第四條（第1頁；版本：113年04月16日校長核定）
+本回答僅依收錄文件，非校方正式解釋；各文件現行效力尚未確認。
+
+Trace 摘要：raw_search：success，候選第四條／第二條；Routing direct；Evidence Sufficiency complete；Final Decision 已取得回答與有效的證據編號；來源已附上（尚未驗證語意正確性）。
+驗收：Windows 主機 Podman 內程式、文件搜尋、Ollama 整合、引用與 Trace 成功；62 次批次實驗為 Windows 本機執行；未在第二台獨立機器執行。

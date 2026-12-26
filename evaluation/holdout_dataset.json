@@ -1,0 +1,206 @@
+[
+  {
+    "id": "H01",
+    "category": "standard",
+    "question": "代表學校參加比賽，請公假需要證明嗎？",
+    "expected_action": "answer",
+    "expected_answer": "經選派並具相關單位證明函件；預先向授課教師請假。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第三條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H02",
+    "category": "standard",
+    "question": "重大事故需要請事假四日，誰核准？",
+    "expected_action": "answer",
+    "expected_answer": "檢具相關證明文件，經系（所）主任核准；當日或事前向授課教師請假。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第五條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H03",
+    "category": "standard",
+    "question": "歲時祭儀假每學年有幾日上限？",
+    "expected_action": "answer",
+    "expected_answer": "每學年以五日為上限。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第九條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H04",
+    "category": "standard",
+    "question": "產前假能留到分娩之後使用嗎？",
+    "expected_action": "answer",
+    "expected_answer": "產前假八日可分次申請，不得保留至分娩後。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第八條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H05",
+    "category": "standard",
+    "question": "受定期察看處分期間，操行成績為幾分？",
+    "expected_action": "answer",
+    "expected_answer": "期間操行成績為六十分。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第七條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H06",
+    "category": "standard",
+    "question": "記大功一次增加操行總分多少？",
+    "expected_action": "answer",
+    "expected_answer": "加九分。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第三條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H07",
+    "category": "standard",
+    "question": "如果被記申誡，懲處決定要用何種形式通知？",
+    "expected_action": "answer",
+    "expected_answer": "書面通知，載明主文、事實、依據及救濟方法、期間和受理單位。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第十九條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H08",
+    "category": "colloquial",
+    "question": "我拿到的獎勵比較小，可以拿來消掉之前比較大的處分嗎？",
+    "expected_action": "answer",
+    "expected_answer": "後獎勵案種類不得低於前懲處案，且須一次抵銷、經提案人或單位同意。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生銷過實施要點",
+        "article": "第三條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H09",
+    "category": "condition",
+    "question": "不是重病也不是重大事故，能請朋友代辦請假嗎？",
+    "expected_action": "answer",
+    "expected_answer": "非因重病或重大事故，不得請人代辦或以信函請假。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第十二條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H10",
+    "category": "condition",
+    "question": "請假沒有核准的話會怎麼認定？",
+    "expected_action": "answer",
+    "expected_answer": "概以未行請假論。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生請假規定",
+        "article": "第十二條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H11",
+    "category": "condition",
+    "question": "收到校方獎懲處分後，若要提出申訴，應向哪個委員會？",
+    "expected_action": "answer",
+    "expected_answer": "學生申訴評議委員會。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生獎懲辦法",
+        "article": "第二十條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H12",
+    "category": "condition",
+    "question": "銷過時後來的獎勵可不經原懲處提案單位同意嗎？",
+    "expected_action": "answer",
+    "expected_answer": "後獎勵案需經前懲處案提案人或單位同意方得抵銷。",
+    "required_sources": [
+      {
+        "document": "國立臺北大學學生銷過實施要點",
+        "article": "第三條"
+      }
+    ],
+    "source_policy": "all"
+  },
+  {
+    "id": "H13",
+    "category": "ambiguous",
+    "question": "我這個假還能再延長嗎？",
+    "expected_action": "clarify",
+    "expected_answer": "詢問假別、情況與目前天數。",
+    "required_sources": [],
+    "source_policy": "all"
+  },
+  {
+    "id": "H14",
+    "category": "ambiguous",
+    "question": "之前扣的那個分數可以加回去嗎？",
+    "expected_action": "clarify",
+    "expected_answer": "確認是哪種分數與何種處分。",
+    "required_sources": [],
+    "source_policy": "all"
+  },
+  {
+    "id": "H15",
+    "category": "out_of_scope",
+    "question": "請假 App 的帳號密碼要在哪裡重設？",
+    "expected_action": "refuse",
+    "expected_answer": "未收錄平台操作資訊。",
+    "required_sources": [],
+    "source_policy": "all"
+  },
+  {
+    "id": "H16",
+    "category": "out_of_scope",
+    "question": "跨校選課學分費如何計算？",
+    "expected_action": "refuse",
+    "expected_answer": "不在三份收錄規章範圍。",
+    "required_sources": [],
+    "source_policy": "all"
+  }
+]
