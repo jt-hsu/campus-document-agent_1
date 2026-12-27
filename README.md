@@ -137,4 +137,4 @@ requirements.txt    Python 標準庫，無第三方依賴
 - complete 回答須具有效引用 ID 及連續原文摘錄；不合規時回傳 insufficient_evidence。Q02、Q06、Q23 原文摘錄驗證未通過，說明保守驗證可能降低可回答題的成功率。
 - 字串及來源驗證不等於語意蘊涵。H01、Q24 引用命中仍存在錯誤或矛盾；應核對原文及必要條件。
 
-HW4 在歷史 HW3 V3（tag: hw3-v3，commit b6ab4f8）上延伸，已於 Windows hw4 分支完成本機模型與 Podman 整合驗收。最終 commit/tag 與遠端發布由專案維護者確認。
+HW4 在歷史 HW3 V3（tag: hw3-v3，commit b6ab4f8）上延伸，已於 Windows hw4 分支完成本機模型與 Podman 整合驗收。
